@@ -66,7 +66,7 @@
     "description": "Die aufgerufene Seite existiert nicht.",
     "label": "Fehler 404",
     "h1": "Diese Seite gibt es nicht.",
-    "text": "Möglicherweise hat sich die Adresse geändert, oder ein Link ist veraltet.",
+    "text": "Möglicherweise hat sich die Adresse geändert oder ein Link ist veraltet.",
     "linkText": "Zur Startseite"
   }
 }
