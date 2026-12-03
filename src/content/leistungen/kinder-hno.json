@@ -1,0 +1,88 @@
+{
+  "reihenfolge": 2,
+  "navTitel": "Kinder-HNO",
+  "title": "Kinder-HNO – Hören, Infekte, Paukenröhrchen",
+  "description": "Wiederkehrende Infekte, Hörprüfung, Paukenerguss: Orientierung für Eltern zu den häufigsten HNO-Themen im Kindesalter.",
+  "h1": "Kinder-HNO",
+  "lead": "Kinder sagen nicht, dass sie schlecht hören. Sie fallen auf, weil sie nicht zuhören, undeutlich sprechen oder den Fernseher lauter stellen. Gerade in den Jahren, in denen Sprache entsteht, ist ein unbemerkter Hörverlust folgenreich — und zugleich in den meisten Fällen gut behandelbar.",
+  "teaser": "Kinder sagen nicht, dass sie schlecht hören — sie fallen auf, weil sie nicht zuhören.",
+  "geprueft": "2026-09-17",
+  "erkennen": {
+    "titel": "Woran Eltern es bemerken",
+    "punkte": [
+      "Das Kind reagiert nicht auf Ansprache oder fragt häufig nach",
+      "Die Sprachentwicklung verzögert sich oder die Aussprache bleibt undeutlich",
+      "Der Fernseher wird auffällig laut gestellt",
+      "Häufige Mittelohrentzündungen, mehr als drei bis vier im Jahr",
+      "Dauerhaft offener Mund, Schnarchen, unruhiger Schlaf",
+      "Erzieherinnen oder Lehrkräfte sprechen Unaufmerksamkeit an"
+    ]
+  },
+  "vorgehen": {
+    "titel": "Wie die Untersuchung abläuft",
+    "absaetze": [
+      "Untersuchungen mit Kindern brauchen Zeit und Ruhe — das ist keine Freundlichkeit, sondern die Voraussetzung für ein verwertbares Ergebnis. Ein Kind, das sich erschreckt, macht beim Hörtest nicht mit, und ein Hörtest, bei dem das Kind nicht mitmacht, sagt nichts aus.",
+      "Am Anfang steht die Ohrmikroskopie: Trommelfell und Gehörgang werden angesehen. Ein Paukenerguss — Flüssigkeit hinter dem Trommelfell — lässt sich dabei oft schon erkennen.",
+      "Die Tympanometrie misst, wie beweglich das Trommelfell ist. Die Untersuchung dauert Sekunden, tut nicht weh und zeigt zuverlässig, ob sich Flüssigkeit im Mittelohr befindet. Je nach Alter folgt eine Hörprüfung: als Spielaudiometrie für die Kleinen, als klassische Tonaudiometrie für ältere Kinder.",
+      "Dazu kommt der Blick auf Nase und Rachen — auf die Rachenmandel, die Nasenatmung, die Gaumenmandeln. Sie hängen mit den Ohren unmittelbar zusammen."
+    ]
+  },
+  "ursachen": {
+    "titel": "Was dahinterstecken kann",
+    "absaetze": [
+      "Die häufigste Ursache für schlechtes Hören im Kindesalter ist der Paukenerguss: Flüssigkeit hinter dem Trommelfell, die das Hören dämpft wie Watte im Ohr. Ausgelöst wird er meist durch eine vergrößerte Rachenmandel oder wiederkehrende Infekte, die die Belüftung des Mittelohrs stören.",
+      "Viele Paukenergüsse verschwinden von selbst. Halten sie über Monate an, kann das die Sprachentwicklung verzögern. Dann ist zu überlegen, ob ein Paukenröhrchen die Belüftung übernimmt, meist zusammen mit der Entfernung der Rachenmandel. Diese Entscheidung will gut abgewogen sein — nicht jedes Kind mit Paukenerguss braucht einen Eingriff."
+    ]
+  },
+  "abklaeren": {
+    "titel": "Wann eine Vorstellung sinnvoll ist",
+    "text": "Eine HNO-ärztliche Untersuchung ist angezeigt, wenn:",
+    "punkte": [
+      "Der Verdacht besteht, dass das Kind schlecht hört",
+      "Die Sprachentwicklung hinter der Altersnorm zurückbleibt",
+      "Mehr als drei bis vier Mittelohrentzündungen pro Jahr auftreten",
+      "Das Kind dauerhaft durch den Mund atmet oder nachts schnarcht",
+      "Ein Neugeborenen-Hörscreening auffällig war"
+    ]
+  },
+  "faq": [
+    {
+      "frage": "Ab welchem Alter kann man das Hören prüfen?",
+      "antwort": "Ab Geburt. Das Neugeborenen-Hörscreening läuft in den ersten Lebenstagen. Später stehen je nach Alter unterschiedliche Verfahren zur Verfügung — von der Messung ohne Mitarbeit des Kindes bis zur Spielaudiometrie, bei der das Kind auf einen Ton hin einen Baustein einsortiert. Auch sehr kleine Kinder lassen sich verlässlich prüfen."
+    },
+    {
+      "frage": "Braucht mein Kind wirklich ein Paukenröhrchen?",
+      "antwort": "Oft nicht. Viele Paukenergüsse bilden sich innerhalb von Wochen zurück. Zur Diskussion steht ein Röhrchen erst, wenn der Erguss über Monate bleibt, das Hören messbar eingeschränkt ist oder die Sprachentwicklung darunter leidet. Vorher wird abgewartet und kontrolliert."
+    },
+    {
+      "frage": "Wie oft sind Mittelohrentzündungen normal?",
+      "antwort": "Ein bis zwei pro Jahr sind im Kleinkindalter nichts Ungewöhnliches. Ab etwa vier Episoden im Jahr oder bei Entzündungen, die nicht richtig ausheilen, lohnt sich die Suche nach der Ursache."
+    },
+    {
+      "frage": "Mein Kind hat Angst vor Ärzten. Geht das trotzdem?",
+      "antwort": "In aller Regel ja. Die Untersuchungen tun nicht weh, und es gibt keinen Grund zur Eile. Wenn ein Kind am ersten Termin nicht mitmacht, wird ein zweiter vereinbart. Ein erzwungener Hörtest liefert ohnehin kein brauchbares Ergebnis."
+    }
+  ],
+  "fakten": [
+    {
+      "label": "Ohrmikroskopie",
+      "wert": "Blick auf Trommelfell und Gehörgang"
+    },
+    {
+      "label": "Tympanometrie",
+      "wert": "Sekunden, schmerzfrei, zeigt Flüssigkeit im Mittelohr"
+    },
+    {
+      "label": "Hörprüfung",
+      "wert": "Spielaudiometrie oder Tonaudiometrie, je nach Alter"
+    },
+    {
+      "label": "Grundsatz",
+      "wert": "Kein erzwungener Test — lieber ein zweiter Termin"
+    },
+    {
+      "label": "Zusatzqualifikation",
+      "wert": "Psychosomatische Grundversorgung"
+    }
+  ]
+}

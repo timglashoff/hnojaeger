@@ -4,8 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import heroQuer from '../assets/images/hero-quer.jpg';
 import heroHoch from '../assets/images/hero-hoch.png';
-import { site, taetigkeitsorte } from '../data/site';
-import { schwerpunkte, leistungsspektrum, vita, qualifikationen } from '../data/content';
+import { stammdaten, startseite } from '../lib/inhalte';
 
 /**
  * Hauptvariante (vormals „Variante B · Nocturne")
@@ -14,7 +13,14 @@ import { schwerpunkte, leistungsspektrum, vita, qualifikationen } from '../data/
  * kein Kachelraster, sondern durchlaufende Bänder über die volle Breite.
  * Die Schwerpunkte werden zur nummerierten Liste, die Vita zur zweispaltigen
  * Zeitachse mit großen Jahreszahlen. Ein einziges helles Band setzt die Zäsur.
+ *
+ * Sämtliche Texte stehen in src/content/startseite.json (Name, Rolle und
+ * Sprechstunden in src/content/site.json).
  */
+const { site, taetigkeitsorte } = await stammdaten();
+const inhalt = await startseite();
+const schwerpunkte = inhalt.schwerpunkte.eintraege;
+const { vita } = inhalt;
 
 /*
  * Art Direction für den Vollbild-Hero: Das Querformat trägt den
@@ -71,7 +77,7 @@ const DESKTOP = '(min-width: 48rem)';
  * geht sie nicht auf, rücken die beiden kürzesten benachbarten Gruppen in
  * eine Zelle, damit die letzte Zeile nicht halb leer endet.
  */
-const kompetenzenAlphabetisch = [...leistungsspektrum].sort((a, b) =>
+const kompetenzenAlphabetisch = [...inhalt.leistungsspektrum.gruppen].sort((a, b) =>
   a.titel.localeCompare(b.titel, 'de')
 );
 
@@ -124,8 +130,8 @@ const kacheln = await Promise.all(
   headerOverlay
   modeToggle
   profilePage
-  title="Dr. med. Anne Jäger – Fachärztin für HNO-Heilkunde"
-  description="Dr. med. Anne Jäger ist Fachärztin für Hals-Nasen-Ohrenheilkunde mit den Schwerpunkten klassische HNO-Heilkunde, Allergologie, Kinder-HNO, Präventivmedizin, schlafmedizinische Diagnostik und ästhetische Medizin. Derzeit tätig in Köln-Rodenkirchen und Hennef."
+  title={inhalt.title}
+  description={inhalt.description}
 >
   {/* ======================================== Hero: Vollbild mit Verlauf */}
   <section class="hero">
@@ -154,10 +160,7 @@ const kacheln = await Promise.all(
           <span class="hero__name">{site.nameShort}</span>
           <span class="hero__role label">{site.role}</span>
         </h1>
-        <p class="lead hero__lead">
-          Klassische HNO, Allergologie, Kinder-HNO, Präventivmedizin,
-          schlafmedizinische Diagnostik und ästhetische Medizin.
-        </p>
+        <p class="lead hero__lead">{inhalt.hero.lead}</p>
       </div>
     </div>
   </section>
@@ -167,13 +170,8 @@ const kacheln = await Promise.all(
     <div class="container">
       {/* Der Name steht jetzt über dem Zitat statt darunter; die frühere
           Signaturzeile wäre daneben eine Dopplung. */}
-      <p class="label reveal">Dr. med. Anne Jäger</p>
-      <blockquote class="statement reveal">
-        Mein Blick geht über die Behandlung akuter Beschwerden hinaus:
-        Gesundheit erhalten, Risiken früh erkennen, Erkrankungen vorbeugen.
-        Vor allem aber möchte ich eines — Ihnen zuhören, Ihre Anliegen
-        verstehen und mir Zeit für Sie nehmen.
-      </blockquote>
+      <p class="label reveal">{inhalt.statement.label}</p>
+      <blockquote class="statement reveal">{inhalt.statement.zitat}</blockquote>
     </div>
   </section>
 
@@ -185,8 +183,8 @@ const kacheln = await Promise.all(
     <div class="container">
       {/* Diese Sektion war als einzige ohne Überschrift – im Dokumentumriss
           eine Lücke zwischen H1 und den folgenden H2. */}
-      <p class="label reveal">Schwerpunkte</p>
-      <h2 class="h2 sec__title reveal">Was mir besonders am Herzen liegt</h2>
+      <p class="label reveal">{inhalt.schwerpunkte.label}</p>
+      <h2 class="h2 sec__title reveal">{inhalt.schwerpunkte.titel}</h2>
 
       <ul class="rows reveal">
         {schwerpunkte.map((s, i) => (
@@ -226,8 +224,8 @@ const kacheln = await Promise.all(
   {/* ================================================ Leistungsspektrum */}
   <section class="section section--subtle" id="leistungen">
     <div class="container">
-      <p class="label reveal">Kompetenzen</p>
-      <h2 class="h2 sec__title reveal">Ihre Gesundheit im Fokus</h2>
+      <p class="label reveal">{inhalt.leistungsspektrum.label}</p>
+      <h2 class="h2 sec__title reveal">{inhalt.leistungsspektrum.titel}</h2>
 
       <dl class="spektrum reveal">
         {kompetenzSpalten.map((spalte) => (
@@ -254,10 +252,10 @@ const kacheln = await Promise.all(
   {/* ============================================ Vita: große Jahreszahlen */}
   <section class="section" id="vita">
     <div class="container">
-      <p class="label reveal">Werdegang</p>
-      <h2 class="h2 sec__title reveal">Vita</h2>
+      <p class="label reveal">{vita.label}</p>
+      <h2 class="h2 sec__title reveal">{vita.titel}</h2>
 
-      {vita.map((gruppe) => (
+      {vita.gruppen.map((gruppe) => (
         <div class="vita reveal">
           <h3 class="label vita__group">{gruppe.titel}</h3>
           <ol class="vita__list">
@@ -275,7 +273,7 @@ const kacheln = await Promise.all(
       ))}
 
       <p class="quali reveal">
-        {qualifikationen.map((q, i) => (
+        {vita.qualifikationen.map((q, i) => (
           <>
             {i > 0 && <span class="quali__sep" aria-hidden="true"> · </span>}
             <span class="quali__item">{q}</span>
@@ -288,8 +286,8 @@ const kacheln = await Promise.all(
   {/* ====================== Sprechstunden: die einzige helle Zäsur */}
   <section class="section bright" id="sprechstunden">
     <div class="container">
-      <p class="label bright__label">Sprechstunden</p>
-      <h2 class="h2 sec__title bright__title">Wo Sie mich momentan erreichen</h2>
+      <p class="label bright__label">{inhalt.sprechstunden.label}</p>
+      <h2 class="h2 sec__title bright__title">{inhalt.sprechstunden.titel}</h2>
 
       <ul class="orte">
         {taetigkeitsorte.map((o) => {
@@ -328,12 +326,7 @@ const kacheln = await Promise.all(
       {/* Rechtlich relevant (Fernbehandlungsverbot) – steht deshalb dort,
           wo jemand über eine Kontaktaufnahme nachdenkt, und nicht im Footer.
           Bewusst als ruhiger Nachsatz gesetzt. */}
-      <p class="note">
-        Über diese Seite ist keine medizinische Beratung möglich — bitte
-        vereinbaren Sie dafür einen Termin in einer der Praxen, in denen ich
-        tätig bin. In dringenden Fällen wenden Sie sich an den ärztlichen
-        Bereitschaftsdienst unter 116 117, im Notfall an 112.
-      </p>
+      <p class="note">{inhalt.sprechstunden.hinweis}</p>
     </div>
   </section>
 

@@ -2,18 +2,23 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { site } from '../../data/site';
-import { schwerpunkte, leistungsspektrum } from '../../data/content';
-import { leistungenSortiert } from '../../data/leistungen';
+import { stammdaten, startseite, allgemein, leistungenSortiert } from '../../lib/inhalte';
 
-const bildZu = (slug: string) => schwerpunkte.find((s) => s.slug === slug)!;
+/* Texte: src/content/allgemein.json, `leistungsuebersicht`. Das Spektrum
+   ist dasselbe wie auf der Startseite (src/content/startseite.json). */
+const { site } = await stammdaten();
+const inhalt = await startseite();
+const texte = (await allgemein()).leistungsuebersicht;
+const leistungen = await leistungenSortiert();
+const leistungsspektrum = inhalt.leistungsspektrum.gruppen;
+const bildZu = (slug: string) => inhalt.schwerpunkte.eintraege.find((s) => s.slug === slug)!;
 
 const schema = [
   {
     '@type': 'CollectionPage',
     '@id': `${site.url}/leistungen/#seite`,
     url: `${site.url}/leistungen/`,
-    name: 'Leistungen',
+    name: texte.title,
     inLanguage: 'de-DE',
     isPartOf: { '@id': `${site.url}/#website` },
   },
@@ -30,8 +35,8 @@ const schema = [
 <BaseLayout
   variant="dunkel"
   modeToggle
-  title={`Leistungen – ${site.name}, HNO-Fachärztin`}
-  description="Das konservative HNO-Spektrum von Allergiediagnostik über Audiometrie und Sonografie bis zur schlafmedizinischen Abklärung – im Überblick."
+  title={`${texte.title} – ${site.name}, ${site.roleShort}`}
+  description={texte.description}
   schema={schema}
 >
   <section class="section einstieg">
@@ -39,24 +44,20 @@ const schema = [
       <nav class="krumen small" aria-label="Brotkrumen">
         <a href="/">Start</a>
       </nav>
-      <p class="label einstieg__label">Leistungen</p>
-      <h1 class="display einstieg__h1">Das konservative HNO-Spektrum</h1>
-      <p class="lead einstieg__lead">
-        Vier Bereiche mit besonderer Tiefe, dazu das vollständige konservative
-        Spektrum der Hals-Nasen-Ohrenheilkunde. Operative Eingriffe gehören
-        nicht dazu.
-      </p>
+      <p class="label einstieg__label">{texte.label}</p>
+      <h1 class="display einstieg__h1">{texte.h1}</h1>
+      <p class="lead einstieg__lead">{texte.lead}</p>
     </div>
   </section>
 
   {/* ------------------------------------------------------ Schwerpunkte */}
   <section class="section section--subtle" aria-labelledby="schwerpunkte-titel">
     <div class="container">
-      <p class="label">Schwerpunkte</p>
-      <h2 class="h2 sec__titel" id="schwerpunkte-titel">Vier Bereiche in der Tiefe</h2>
+      <p class="label">{texte.schwerpunkteLabel}</p>
+      <h2 class="h2 sec__titel" id="schwerpunkte-titel">{texte.schwerpunkteTitel}</h2>
 
       <ul class="karten reveal">
-        {leistungenSortiert.map((l) => {
+        {leistungen.map((l) => {
           const bild = bildZu(l.slug);
           return (
             <li class="karte">
@@ -78,7 +79,7 @@ const schema = [
                   <span class="karte__titel">{l.navTitel}</span>
                   <span class="karte__text">{l.teaser}</span>
                   <span class="arrow-link karte__cta">
-                    <span>Zum Thema</span>
+                    <span>{texte.karteLinkText}</span>
                     <Icon name="arrow-narrow-right" />
                   </span>
                 </span>
@@ -93,8 +94,8 @@ const schema = [
   {/* --------------------------------------------------- Ganzes Spektrum */}
   <section class="section" aria-labelledby="spektrum-titel">
     <div class="container">
-      <p class="label">Vollständige Übersicht</p>
-      <h2 class="h2 sec__titel" id="spektrum-titel">Alle Leistungen</h2>
+      <p class="label">{texte.spektrumLabel}</p>
+      <h2 class="h2 sec__titel" id="spektrum-titel">{texte.spektrumTitel}</h2>
 
       <dl class="spektrum reveal">
         {leistungsspektrum.map((g) => (
@@ -112,11 +113,7 @@ const schema = [
         ))}
       </dl>
 
-      <p class="hinweis small reveal">
-        Das Spektrum ist konservativ ausgerichtet. Ist ein operativer Eingriff
-        erforderlich, erfolgt die Weiterleitung an eine geeignete Klinik oder
-        operativ tätige Praxis.
-      </p>
+      <p class="hinweis small reveal">{texte.hinweis}</p>
     </div>
   </section>
 </BaseLayout>

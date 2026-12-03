@@ -1,23 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { allgemein } from '../lib/inhalte';
+
+const texte = (await allgemein()).fehlerseite;
 ---
 
 <BaseLayout
-  title="Seite nicht gefunden – Dr. med. Anne Jäger"
-  description="Die aufgerufene Seite existiert nicht."
+  title={texte.title}
+  description={texte.description}
   noindex
 >
   <section class="section">
     <div class="container">
-      <p class="label">Fehler 404</p>
-      <h1 class="display error__title">Diese Seite gibt es nicht.</h1>
-      <p class="lead error__text">
-        Möglicherweise hat sich die Adresse geändert oder ein Link ist veraltet.
-      </p>
+      <p class="label">{texte.label}</p>
+      <h1 class="display error__title">{texte.h1}</h1>
+      <p class="lead error__text">{texte.text}</p>
       <p class="error__back">
         <a href="/" class="arrow-link">
-          <span>Zur Startseite</span>
+          <span>{texte.linkText}</span>
           <Icon name="arrow-narrow-right" />
         </a>
       </p>

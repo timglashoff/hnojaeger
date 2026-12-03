@@ -1,0 +1,16 @@
+# Vorlage fuer lokale Geheimnisse des Admin-Workers.
+# Kopieren nach .dev.vars (steht in .gitignore) und ausfuellen:
+#   cp worker/.dev.vars.example worker/.dev.vars   (liegt neben worker/wrangler.jsonc)
+# In Produktion stattdessen: npx wrangler secret put ANTHROPIC_API_KEY -c worker/wrangler.jsonc
+#                            npx wrangler secret put GITHUB_TOKEN -c worker/wrangler.jsonc
+
+# Anthropic-API-Schluessel (console.anthropic.com)
+ANTHROPIC_API_KEY=
+
+# Fine-grained GitHub-Token, nur fuer timglashoff/hnojaeger,
+# Berechtigung "Contents: Read and write"
+GITHUB_TOKEN=
+
+# NUR LOKAL: schaltet die Access-Pruefung ab (wirkt ausserdem nur auf
+# localhost). Niemals als Secret in Cloudflare setzen.
+DEV_ALLOW_UNAUTH=true

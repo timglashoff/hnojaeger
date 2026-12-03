@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { stammdaten, allgemein } from '../lib/inhalte';
 import { logoInline } from '../lib/logo';
 import Icon from './Icon.astro';
 import bildmarke from '../assets/logos/bildmarke-anthrazit.svg?raw';
@@ -16,14 +16,11 @@ interface Props {
 }
 
 const { overlay = false, modeToggle = false } = Astro.props;
+const { site } = await stammdaten();
 
 // Absolute Ziele: Von den Leistungsseiten aus müssen die Sprungmarken
 // zurück auf die Startseite führen, nicht ins Leere.
-const nav = [
-  { href: '/#schwerpunkte', text: 'Schwerpunkte' },
-  { href: '/#vita', text: 'Vita' },
-  { href: '/#sprechstunden', text: 'Sprechstunden' },
-];
+const nav = (await allgemein()).kopfzeile.navigation;
 
 // Bildmarke inline: skaliert scharf, kein zusätzlicher Request,
 // folgt über currentColor dem jeweiligen Theme. Das Monogramm trägt den

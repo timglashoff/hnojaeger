@@ -8,14 +8,22 @@
     "build": "astro build && node scripts/varianten-aus-dist-entfernen.mjs",
     "preview": "astro preview",
     "deploy": "wrangler deploy",
-    "astro": "astro"
+    "astro": "astro",
+    "worker:check": "tsc -p worker",
+    "worker:test": "node --test \"worker/test/*.test.ts\"",
+    "worker:types": "wrangler types -c worker/wrangler.jsonc --include-env=false worker/worker-configuration.d.ts",
+    "worker:dev": "wrangler dev -c worker/wrangler.jsonc",
+    "worker:deploy": "wrangler deploy -c worker/wrangler.jsonc"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "astro": "^7.3.3",
+    "jose": "^6.2.19",
     "sharp": "^0.34.1"
   },
   "devDependencies": {
     "@tabler/icons": "^3.31.0",
+    "typescript": "^7.0.2",
     "wrangler": "^4.133.0"
   },
   "allowScripts": {

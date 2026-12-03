@@ -1,0 +1,72 @@
+{
+  "kopfzeile": {
+    "navigation": [
+      {
+        "text": "Schwerpunkte",
+        "href": "/#schwerpunkte"
+      },
+      {
+        "text": "Vita",
+        "href": "/#vita"
+      },
+      {
+        "text": "Sprechstunden",
+        "href": "/#sprechstunden"
+      }
+    ]
+  },
+  "fusszeile": {
+    "kontaktLabel": "Kontakt",
+    "kammerLabel": "Kammer",
+    "kammerVortext": "Mitglied der",
+    "rechtlichesLabel": "Rechtliches",
+    "rechtliches": [
+      {
+        "text": "Impressum",
+        "href": "/impressum/"
+      },
+      {
+        "text": "Datenschutz",
+        "href": "/datenschutz/"
+      },
+      {
+        "text": "Gesundheitsinformationen",
+        "href": "/gesundheitsinformationen/"
+      }
+    ],
+    "kiHinweis": "Die Bilder dieser Seite wurden mit Unterstützung künstlicher Intelligenz erstellt."
+  },
+  "haftungsausschluss": {
+    "text": "Dieser Text dient Ihrer allgemeinen Information und ersetzt keine ärztliche Untersuchung, Diagnose oder Behandlung. Beschwerden können vielfältige Ursachen haben, die sich nur im persönlichen Gespräch und durch eine körperliche Untersuchung klären lassen. Bitte suchen Sie bei anhaltenden oder zunehmenden Beschwerden ärztlichen Rat.",
+    "verweisVortext": "Weitere Hinweise unter",
+    "verweisText": "Gesundheitsinformationen",
+    "verweisHref": "/gesundheitsinformationen/"
+  },
+  "leistungsseite": {
+    "zurueckText": "Alle Schwerpunkte",
+    "faqLabel": "Häufige Fragen",
+    "faqTitelZusatz": "kurz beantwortet",
+    "weitereLabel": "Weitere Schwerpunkte"
+  },
+  "leistungsuebersicht": {
+    "title": "Leistungen",
+    "description": "Das konservative HNO-Spektrum von Allergiediagnostik über Audiometrie und Sonografie bis zur schlafmedizinischen Abklärung – im Überblick.",
+    "label": "Leistungen",
+    "h1": "Das konservative HNO-Spektrum",
+    "lead": "Vier Bereiche mit besonderer Tiefe, dazu das vollständige konservative Spektrum der Hals-Nasen-Ohrenheilkunde. Operative Eingriffe gehören nicht dazu.",
+    "schwerpunkteLabel": "Schwerpunkte",
+    "schwerpunkteTitel": "Vier Bereiche in der Tiefe",
+    "karteLinkText": "Zum Thema",
+    "spektrumLabel": "Vollständige Übersicht",
+    "spektrumTitel": "Alle Leistungen",
+    "hinweis": "Das Spektrum ist konservativ ausgerichtet. Ist ein operativer Eingriff erforderlich, erfolgt die Weiterleitung an eine geeignete Klinik oder operativ tätige Praxis."
+  },
+  "fehlerseite": {
+    "title": "Seite nicht gefunden – Dr. med. Anne Jäger",
+    "description": "Die aufgerufene Seite existiert nicht.",
+    "label": "Fehler 404",
+    "h1": "Diese Seite gibt es nicht.",
+    "text": "Möglicherweise hat sich die Adresse geändert oder ein Link ist veraltet.",
+    "linkText": "Zur Startseite"
+  }
+}

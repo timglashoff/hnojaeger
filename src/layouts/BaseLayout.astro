@@ -5,8 +5,7 @@ import '../styles/theme-dunkel.css';
 import '../styles/theme-sand.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { site, kontakt, kammer, taetigkeitsorte } from '../data/site';
-import { schwerpunkte } from '../data/content';
+import { stammdaten, schwerpunkte as ladeSchwerpunkte } from '../lib/inhalte';
 
 interface Props {
   title: string;
@@ -34,6 +33,9 @@ const {
   modeToggle = false,
   schema = [],
 } = Astro.props;
+
+const { site, kontakt, kammer, taetigkeitsorte, strukturierteDaten: person } = await stammdaten();
+const schwerpunkte = await ladeSchwerpunkte();
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og-bild.jpg', site.url).href;
@@ -63,60 +65,27 @@ const graph = [
     '@type': 'Person',
     '@id': personId,
     name: site.name,
-    honorificPrefix: 'Dr. med.',
-    givenName: 'Anne',
-    familyName: 'Jäger',
+    honorificPrefix: person.namenszusatz,
+    givenName: person.vorname,
+    familyName: person.nachname,
     gender: 'Female',
     jobTitle: site.role,
-    description:
-      'Dr. med. Anne Jäger ist Fachärztin für Hals-Nasen-Ohrenheilkunde mit den Zusatzbezeichnungen Allergologie, Psychosomatische Grundversorgung und Präventivmedizin. Ihre Schwerpunkte sind schlafmedizinische Diagnostik, Allergologie, Kinder-HNO und ästhetische Medizin.',
+    description: person.beschreibung,
     url: `${site.url}/`,
     image: new URL('/portrait-anne-jaeger.jpg', site.url).href,
     email: `mailto:${kontakt.email}`,
-    knowsLanguage: ['de', 'en'],
-    knowsAbout: [
-      'Hals-Nasen-Ohrenheilkunde',
-      'Schlafmedizinische Diagnostik',
-      'Schlafapnoe-Syndrom',
-      'Schnarchen',
-      'Allergologie',
-      'Kinder-HNO',
-      'Präventivmedizin',
-      'Ästhetische Medizin',
-      ...schwerpunkte.map((s) => s.titel),
-    ],
+    knowsLanguage: person.sprachen,
+    knowsAbout: [...person.fachgebiete, ...schwerpunkte.map((s) => s.titel)],
     alumniOf: {
       '@type': 'CollegeOrUniversity',
-      name: 'Johann Wolfgang Goethe-Universität Frankfurt am Main',
+      name: person.hochschule,
     },
     memberOf: { '@type': 'Organization', name: kammer.name, url: kammer.url },
-    hasCredential: [
-      {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'Facharztanerkennung',
-        name: 'Fachärztin für Hals-Nasen-Ohrenheilkunde, Kopf-Hals-Chirurgie',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'Zusatzbezeichnung',
-        name: 'Allergologie',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'Zusatzbezeichnung',
-        name: 'Psychosomatische Grundversorgung',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'Zusatzbezeichnung',
-        name: 'Präventivmedizin',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'Promotion',
-        name: 'Dr. med.',
-      },
-    ],
+    hasCredential: person.nachweise.map((n) => ({
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: n.kategorie,
+      name: n.name,
+    })),
     worksFor: taetigkeitsorte.map((o) => ({
       '@type': 'MedicalClinic',
       name: `${o.praxis} ${o.inhaber}`,

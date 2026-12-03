@@ -1,19 +1,19 @@
 ---
+import { allgemein } from '../lib/inhalte';
+
 /**
  * Medizinischer Haftungsausschluss. Steht auf jeder Ratgeberseite sichtbar
  * am Ende des Fachtextes – nicht im Footer. Rechtlicher Hintergrund:
  * Fernbehandlungsverbot, siehe 05_Recht-und-Datenschutz.md, Abschnitt 4.
+ * Text: src/content/allgemein.json, `haftungsausschluss`.
  */
+const texte = (await allgemein()).haftungsausschluss;
 ---
 
 <aside class="disclaimer">
   <p class="disclaimer__text small">
-    Dieser Text dient Ihrer allgemeinen Information und ersetzt keine ärztliche
-    Untersuchung, Diagnose oder Behandlung. Beschwerden können vielfältige
-    Ursachen haben, die sich nur im persönlichen Gespräch und durch eine
-    körperliche Untersuchung klären lassen. Bitte suchen Sie bei anhaltenden
-    oder zunehmenden Beschwerden ärztlichen Rat. Weitere Hinweise unter
-    <a href="/gesundheitsinformationen/" class="link">Gesundheitsinformationen</a>.
+    {texte.text} {texte.verweisVortext}
+    <a href={texte.verweisHref} class="link">{texte.verweisText}</a>.
   </p>
 </aside>
 

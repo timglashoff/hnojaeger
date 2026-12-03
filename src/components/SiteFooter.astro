@@ -1,17 +1,14 @@
 ---
-import { site, kontakt, kammer } from '../data/site';
+import { stammdaten, allgemein } from '../lib/inhalte';
 import { logoInline } from '../lib/logo';
 import rundlogo from '../assets/logos/rundlogo-fa-light-sage.svg?raw';
+
+const { site, kontakt, kammer } = await stammdaten();
+const { fusszeile: texte } = await allgemein();
 
 const jahr = new Date().getFullYear();
 
 const logo = logoInline(rundlogo, { hidden: true });
-
-const rechtliches = [
-  { href: '/impressum/', text: 'Impressum' },
-  { href: '/datenschutz/', text: 'Datenschutz' },
-  { href: '/gesundheitsinformationen/', text: 'Gesundheitsinformationen' },
-];
 ---
 
 <footer class="site-footer">
@@ -22,7 +19,7 @@ const rechtliches = [
       </div>
 
       <div class="site-footer__col">
-        <p class="label site-footer__label">Kontakt</p>
+        <p class="label site-footer__label">{texte.kontaktLabel}</p>
         <ul class="site-footer__list small">
           <li>
             <a href={`mailto:${kontakt.email}`} class="site-footer__link">{kontakt.email}</a>
@@ -31,17 +28,17 @@ const rechtliches = [
       </div>
 
       <div class="site-footer__col">
-        <p class="label site-footer__label">Kammer</p>
+        <p class="label site-footer__label">{texte.kammerLabel}</p>
         <p class="small site-footer__text">
-          Mitglied der<br />
+          {texte.kammerVortext}<br />
           <a href={kammer.url} class="site-footer__link" rel="noopener">{kammer.name}</a>
         </p>
       </div>
 
       <div class="site-footer__col">
-        <p class="label site-footer__label">Rechtliches</p>
+        <p class="label site-footer__label">{texte.rechtlichesLabel}</p>
         <ul class="site-footer__list small">
-          {rechtliches.map((item) => (
+          {texte.rechtliches.map((item) => (
             <li><a href={item.href} class="site-footer__link">{item.text}</a></li>
           ))}
         </ul>
@@ -56,9 +53,7 @@ const rechtliches = [
           Bewusst auf Bilder eingegrenzt – ein pauschales „Inhalte" würde auf
           einer Arztseite die Frage aufwerfen, ob auch die medizinischen Texte
           so entstanden sind. Sie sind es nicht. */}
-      <p class="site-footer__ai">
-        Die Bilder dieser Seite wurden mit Unterstützung künstlicher Intelligenz erstellt.
-      </p>
+      <p class="site-footer__ai">{texte.kiHinweis}</p>
     </div>
   </div>
 </footer>

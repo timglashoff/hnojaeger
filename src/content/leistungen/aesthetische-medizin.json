@@ -1,0 +1,90 @@
+{
+  "reihenfolge": 4,
+  "navTitel": "Ästhetische Medizin",
+  "title": "Faltenbehandlung mit Botulinumtoxin – fachärztlich",
+  "description": "Faltenbehandlung mit Botulinumtoxin aus fachärztlicher Hand: was medizinisch dahintersteht und worauf es bei der Gesichtsanatomie ankommt.",
+  "h1": "Faltenbehandlung mit Botulinumtoxin",
+  "lead": "Eine Faltenbehandlung ist ein medizinischer Eingriff, auch wenn sie in wenigen Minuten erledigt ist. Wie gut sie gelingt, entscheidet sich nicht am Präparat, sondern an der Kenntnis der Gesichtsanatomie: welcher Muskel wo verläuft, welche Dosis er braucht und wo eine Einheit zu viel den Ausdruck verändert.",
+  "teaser": "Ein medizinischer Eingriff — er gelingt über die Anatomie, nicht über das Präparat.",
+  "geprueft": "2026-09-17",
+  "erkennen": {
+    "titel": "Worum es geht",
+    "punkte": [
+      "Mimische Falten der oberen Gesichtshälfte — Stirn, Zornesfalte, Augenbereich",
+      "Verstärkter Muskelzug, der den Ausdruck angestrengt oder streng wirken lässt",
+      "Übermäßiges Schwitzen im Achselbereich",
+      "Zähneknirschen und Verspannung der Kaumuskulatur"
+    ]
+  },
+  "vorgehen": {
+    "titel": "Wie eine Behandlung abläuft",
+    "absaetze": [
+      "Vor jeder Behandlung steht ein Gespräch: Was stört konkret, was ist das Ziel, was ist realistisch erreichbar? Dazu gehört auch, zu sagen, wenn eine Erwartung sich nicht erfüllen lässt oder von einer Behandlung abzuraten ist. Anschließend wird die Mimik in Bewegung beurteilt — im Ruhezustand ist nicht zu erkennen, welcher Muskel wie stark zieht.",
+      "Die Aufklärung umfasst Wirkung, Dauer, mögliche Nebenwirkungen und Gegenanzeigen. Zwischen Aufklärung und Behandlung liegt eine angemessene Bedenkzeit.",
+      "Die Injektion selbst dauert wenige Minuten. Es wird eine sehr feine Nadel verwendet; die meisten empfinden die Einstiche als kurzes Piksen. Eine Betäubung ist in der Regel nicht nötig.",
+      "Die Wirkung setzt nach einigen Tagen ein und ist nach etwa zwei Wochen vollständig. Zu diesem Zeitpunkt folgt eine Kontrolle — dort zeigt sich, ob nachzujustieren ist. Die Wirkung hält üblicherweise drei bis sechs Monate an."
+    ]
+  },
+  "ursachen": {
+    "titel": "Was medizinisch dahintersteht",
+    "absaetze": [
+      "Botulinumtoxin ist ein Arzneimittel, das die Signalübertragung vom Nerv zum Muskel vorübergehend hemmt. Der behandelte Muskel entspannt sich, die von ihm erzeugte Falte glättet sich. Der Wirkstoff wird seit Jahrzehnten auch in anderen Bereichen der Medizin eingesetzt, etwa bei Spastik oder übermäßigem Schwitzen.",
+      "Der fachliche Hintergrund liegt in der Anatomie. Die Gesichtsmuskulatur ist eines der Gebiete, mit denen sich die Hals-Nasen-Ohrenheilkunde in Ausbildung und Operationslehre eingehend befasst — Muskelverläufe, Nervenbahnen, Gefäße. Genau diese Kenntnis entscheidet darüber, ob ein Ergebnis natürlich aussieht oder maskenhaft."
+    ]
+  },
+  "abklaeren": {
+    "titel": "Wann von einer Behandlung abzuraten ist",
+    "text": "Nicht in jedem Fall ist eine Behandlung sinnvoll oder zulässig. Dagegen sprechen unter anderem:",
+    "punkte": [
+      "Schwangerschaft und Stillzeit",
+      "Erkrankungen der neuromuskulären Signalübertragung, etwa Myasthenia gravis",
+      "Akute Infektionen oder Hauterkrankungen im geplanten Behandlungsgebiet",
+      "Bekannte Unverträglichkeit gegenüber Bestandteilen des Präparats",
+      "Erwartungen, die sich mit diesem Verfahren nicht erfüllen lassen"
+    ]
+  },
+  "faq": [
+    {
+      "frage": "Sieht man danach noch natürlich aus?",
+      "antwort": "Das hängt von der Dosis und der Platzierung ab. Zurückhaltend dosiert bleibt die Mimik erhalten und wirkt lediglich weniger angestrengt. Ein maskenhaftes Ergebnis entsteht durch zu viel Präparat an zu vielen Stellen — nicht durch den Wirkstoff selbst."
+    },
+    {
+      "frage": "Wie lange hält die Wirkung?",
+      "antwort": "In der Regel drei bis sechs Monate. Danach kehrt die Muskelaktivität allmählich zurück. Die Dauer unterscheidet sich individuell und hängt unter anderem von Dosis, Behandlungsareal und Muskelkraft ab."
+    },
+    {
+      "frage": "Welche Nebenwirkungen sind möglich?",
+      "antwort": "Häufig sind kleine Blutergüsse oder Rötungen an den Einstichstellen, gelegentlich Kopfschmerzen in den ersten Tagen. Selten kann es zu einem vorübergehenden Absinken des Oberlids oder einer Asymmetrie kommen. Alle bekannten Risiken werden vor der Behandlung im Einzelnen besprochen."
+    },
+    {
+      "frage": "Warum eine HNO-Ärztin und nicht ein Kosmetikinstitut?",
+      "antwort": "Weil es sich um einen medizinischen Eingriff mit einem verschreibungspflichtigen Arzneimittel handelt. Er gehört in ärztliche Hand — mit Aufklärung, Anamnese, Kenntnis der Gegenanzeigen und der Möglichkeit, bei Komplikationen sachgerecht zu reagieren."
+    },
+    {
+      "frage": "Was kostet eine Behandlung?",
+      "antwort": "Ästhetische Behandlungen sind Selbstzahlerleistungen und werden nach der Gebührenordnung für Ärzte abgerechnet. Die Kosten richten sich nach Umfang und Aufwand und werden vor der Behandlung schriftlich vereinbart."
+    }
+  ],
+  "fakten": [
+    {
+      "label": "Vor der Behandlung",
+      "wert": "Aufklärung, Anamnese, Bedenkzeit"
+    },
+    {
+      "label": "Dauer",
+      "wert": "Wenige Minuten, in der Regel ohne Betäubung"
+    },
+    {
+      "label": "Wirkung",
+      "wert": "Nach einigen Tagen, vollständig nach etwa zwei Wochen"
+    },
+    {
+      "label": "Kontrolle",
+      "wert": "Nach zwei Wochen, dann ggf. Nachjustierung"
+    },
+    {
+      "label": "Qualifikation",
+      "wert": "Botulinumtoxin Grund- und Masterkurs, AKM 2025"
+    }
+  ]
+}

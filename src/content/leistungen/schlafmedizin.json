@@ -1,0 +1,91 @@
+{
+  "reihenfolge": 3,
+  "navTitel": "Schlafmedizin",
+  "title": "Schnarchen und Schlafapnoe – was dahintersteckt",
+  "description": "Warum Schnarchen mehr sein kann als ein Geräusch: Anzeichen einer Schlafapnoe, wie die Abklärung abläuft und wann sie ernst zu nehmen ist.",
+  "h1": "Schnarchen und Schlafapnoe",
+  "lead": "Schnarchen gilt als lästig, selten als Symptom. Dabei ist es oft das einzige hörbare Zeichen dafür, dass die Atmung im Schlaf nicht frei läuft. Zwischen harmlosem Schnarchen und einer behandlungsbedürftigen Schlafapnoe liegt ein Unterschied, den man von außen nicht hört — und den nur eine Messung zeigt.",
+  "teaser": "Zwischen harmlosem Schnarchen und einer Schlafapnoe liegt ein Unterschied, den man nicht hört.",
+  "geprueft": "2026-09-17",
+  "erkennen": {
+    "titel": "Woran es sich zeigt",
+    "punkte": [
+      "Lautes, unregelmäßiges Schnarchen mit Pausen",
+      "Beobachtete Atemaussetzer — meist bemerkt sie der Partner, nicht die betroffene Person",
+      "Morgendliche Kopfschmerzen, trockener Mund, das Gefühl, nicht erholt aufzuwachen",
+      "Tagesmüdigkeit, Konzentrationsprobleme, Sekundenschlaf",
+      "Nächtliches Erwachen mit Luftnot oder Herzklopfen",
+      "Häufiger nächtlicher Harndrang"
+    ]
+  },
+  "vorgehen": {
+    "titel": "Wie die Abklärung abläuft",
+    "absaetze": [
+      "Am Anfang steht das Gespräch: Wie sieht die Nacht aus, wie der Tag danach? Fragebögen wie die Epworth-Skala helfen, die Tagesschläfrigkeit einzuordnen. Was der Partner beobachtet, ist dabei oft aufschlussreicher als die eigene Erinnerung.",
+      "Es folgt die HNO-ärztliche Untersuchung. Sie klärt, ob die Luft überhaupt ungehindert durch Nase und Rachen strömen kann: Nasenscheidewand, Nasenmuscheln, Nebenhöhlen, Gaumen, Mandeln, Zungengrund. Eine behinderte Nasenatmung ist eine der häufigsten und zugleich am leichtesten übersehenen Ursachen.",
+      "Bestätigt sich der Verdacht, folgt eine Messung im Schlaf. Für die ambulante Polygraphie nimmt man ein kleines Gerät mit nach Hause; es zeichnet über eine Nacht Atemfluss, Atembewegung, Sauerstoffsättigung, Puls und Körperlage auf. Zeigt sich ein auffälliger Befund oder passen Beschwerden und Messung nicht zusammen, schließt sich eine Nacht im Schlaflabor an.",
+      "Erst aus Gespräch, Untersuchung und Messung zusammen ergibt sich ein Bild — und daraus die Frage, welche Behandlung überhaupt sinnvoll ist."
+    ]
+  },
+  "ursachen": {
+    "titel": "Was dahinterstecken kann",
+    "absaetze": [
+      "Schnarchen entsteht, wenn Gewebe im Rachen bei jedem Atemzug in Schwingung gerät. Das kann harmlos sein. Kritisch wird es, wenn die oberen Atemwege dabei nicht nur schwingen, sondern zufallen: Dann setzt die Atmung aus, der Sauerstoffgehalt im Blut fällt, der Körper weckt sich selbst — oft hundertfach pro Nacht, ohne dass man davon erwacht. Das ist die obstruktive Schlafapnoe.",
+      "Begünstigt wird sie durch eine behinderte Nasenatmung, vergrößerte Mandeln, einen schlaffen Gaumen, Übergewicht, Alkohol am Abend und Rückenlage. Unbehandelt belastet sie Herz und Kreislauf: Bluthochdruck, Herzrhythmusstörungen und Schlaganfall treten bei unbehandelter Schlafapnoe häufiger auf."
+    ]
+  },
+  "abklaeren": {
+    "titel": "Wann eine Abklärung sinnvoll ist",
+    "text": "Nicht jedes Schnarchen muss untersucht werden. Eine Abklärung ist angezeigt, wenn eines der folgenden Zeichen dazukommt:",
+    "punkte": [
+      "Jemand beobachtet Atemaussetzer im Schlaf",
+      "Die Tagesmüdigkeit beeinträchtigt Arbeit, Straßenverkehr oder Alltag",
+      "Ein Bluthochdruck lässt sich medikamentös schwer einstellen",
+      "Der Schlaf erholt trotz ausreichender Dauer nicht"
+    ]
+  },
+  "faq": [
+    {
+      "frage": "Ist Schnarchen immer gefährlich?",
+      "antwort": "Nein. Schnarchen ohne Atemaussetzer ist medizinisch meist unbedenklich, auch wenn es die Nachtruhe stört. Gefährlich wird es erst, wenn die Atemwege dabei zufallen und die Atmung aussetzt. Ob das der Fall ist, lässt sich nicht hören, sondern nur messen."
+    },
+    {
+      "frage": "Muss ich für die Messung ins Schlaflabor?",
+      "antwort": "Meist nicht. Der erste Schritt ist eine ambulante Polygraphie: Ein kleines Messgerät wird mit nach Hause genommen und zeichnet eine Nacht im eigenen Bett auf. Erst wenn das Ergebnis unklar bleibt oder nicht zu den Beschwerden passt, folgt eine Nacht im Schlaflabor."
+    },
+    {
+      "frage": "Was hat die Nase mit dem Schlaf zu tun?",
+      "antwort": "Viel. Wer nachts nicht durch die Nase atmen kann, atmet durch den Mund — und dabei fällt der Rachen leichter zusammen. Eine behinderte Nasenatmung verschlechtert Schnarchen und Schlafapnoe und macht auch eine Maskentherapie schwerer verträglich. Deshalb gehört die Nase zu jeder schlafmedizinischen Abklärung."
+    },
+    {
+      "frage": "Welche Behandlungen gibt es?",
+      "antwort": "Das hängt vom Befund ab. In Frage kommen unter anderem die Verbesserung der Nasenatmung, eine Unterkieferprotrusionsschiene, eine Überdrucktherapie mit Maske (CPAP), Lagetherapie sowie Gewichtsreduktion. Welcher Weg trägt, entscheidet sich erst nach der Diagnostik — nicht vorher."
+    },
+    {
+      "frage": "Übernimmt die Krankenkasse die Untersuchung?",
+      "antwort": "Die schlafmedizinische Diagnostik ist eine Leistung, die bei entsprechendem Verdacht regulär abgerechnet wird. Welche Kosten im Einzelfall entstehen, hängt vom Versicherungsstatus und vom Umfang der Untersuchung ab und wird vorab besprochen."
+    }
+  ],
+  "fakten": [
+    {
+      "label": "Erster Schritt",
+      "wert": "Gespräch und HNO-Untersuchung"
+    },
+    {
+      "label": "Messung",
+      "wert": "Ambulante Polygraphie, eine Nacht zu Hause"
+    },
+    {
+      "label": "Bei unklarem Befund",
+      "wert": "Nacht im Schlaflabor"
+    },
+    {
+      "label": "Häufig übersehen",
+      "wert": "Behinderte Nasenatmung als Mitursache"
+    },
+    {
+      "label": "Qualifikation",
+      "wert": "Schlafmedizinischer BUB-Kurs, 2025"
+    }
+  ]
+}

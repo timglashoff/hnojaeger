@@ -3,18 +3,29 @@ import { getImage, Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import Disclaimer from '../../components/Disclaimer.astro';
-import { site } from '../../data/site';
-import { schwerpunkte } from '../../data/content';
-import { leistungen, leistungenSortiert } from '../../data/leistungen';
+import {
+  stammdaten,
+  allgemein,
+  schwerpunkte,
+  leistungenSortiert,
+  type Leistung,
+} from '../../lib/inhalte';
 
-export function getStaticPaths() {
-  return leistungen.map((l) => ({ params: { slug: l.slug }, props: { leistung: l } }));
+/* Eine Seite je Datei in src/content/leistungen/; der Slug ist der Dateiname. */
+export async function getStaticPaths() {
+  return (await leistungenSortiert()).map((l) => ({ params: { slug: l.slug }, props: { leistung: l } }));
 }
 
+interface Props {
+  leistung: Leistung;
+}
 const { leistung } = Astro.props;
-const bild = schwerpunkte.find((s) => s.slug === leistung.slug)!;
-const bildZu = (slug: string) => schwerpunkte.find((s) => s.slug === slug)!;
-const andere = leistungenSortiert.filter((l) => l.slug !== leistung.slug);
+const { site } = await stammdaten();
+const texte = (await allgemein()).leistungsseite;
+const alleSchwerpunkte = await schwerpunkte();
+const bildZu = (slug: string) => alleSchwerpunkte.find((s) => s.slug === slug)!;
+const bild = bildZu(leistung.slug);
+const andere = (await leistungenSortiert()).filter((l) => l.slug !== leistung.slug);
 
 /*
  * Art Direction im Hero: Auf dem Telefon steht das Bild quer über die volle
@@ -56,11 +67,12 @@ const SCHMAL = '(max-width: 59.999rem)';
 const BREIT = '(min-width: 60rem)';
 
 /**
- * Datum der letzten fachlichen Prüfung. Beim Freigeben setzen.
+ * Datum der letzten fachlichen Prüfung — steht je Leistung als `geprueft`
+ * in src/content/leistungen/<slug>.json und wird beim Freigeben gesetzt.
  * Sichtbar steht es nicht mehr auf der Seite; es trägt nur noch
  * `lastReviewed` in den strukturierten Daten.
  */
-const geprueft = '2026-09-17';
+const { geprueft } = leistung;
 
 const seitenUrl = new URL(`/leistungen/${leistung.slug}/`, site.url).href;
 const personId = `${site.url}/#anne-jaeger`;
@@ -116,7 +128,7 @@ const schema = [
               Die Übersichtsseite /leistungen/ wird nicht mehr verlinkt. */}
           <a href="/#schwerpunkte" class="label zurueck">
             <Icon name="arrow-narrow-left" />
-            <span>Alle Schwerpunkte</span>
+            <span>{texte.zurueckText}</span>
           </a>
           <h1 class="display hero__h1">{leistung.h1}</h1>
           <p class="lead hero__lead">{leistung.lead}</p>
@@ -199,8 +211,8 @@ const schema = [
     {/* ============================ Häufige Fragen: eigene Sektion, voll */}
     <section class="section faq-sektion" aria-labelledby="faq-titel">
       <div class="container">
-        <p class="label">Häufige Fragen</p>
-        <h2 class="h2 faq__ueberschrift" id="faq-titel">{leistung.navTitel} — kurz beantwortet</h2>
+        <p class="label">{texte.faqLabel}</p>
+        <h2 class="h2 faq__ueberschrift" id="faq-titel">{leistung.navTitel} — {texte.faqTitelZusatz}</h2>
 
         <div class="faq">
           {leistung.faq.map((f) => (
@@ -217,9 +229,9 @@ const schema = [
     </section>
 
     {/* ============================================ Weitere Schwerpunkte */}
-    <nav class="section weiter" aria-label="Weitere Schwerpunkte">
+    <nav class="section weiter" aria-label={texte.weitereLabel}>
       <div class="container">
-        <p class="label">Weitere Schwerpunkte</p>
+        <p class="label">{texte.weitereLabel}</p>
         <ul class="weiter__liste">
           {andere.map((l) => {
             const b = bildZu(l.slug);

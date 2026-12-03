@@ -36,8 +36,9 @@ src/
   assets/images/   Portraits + schwerpunkte/ (4 Fachfotos),
                    zur Buildzeit zu AVIF/WebP/JPEG optimiert
   icons/           Tabler-Icons, nur die tatsächlich benutzten
-  data/site.ts     Stammdaten: Name, Kontakt, Tätigkeitsorte
-  data/content.ts  Vita, Leistungen, Schwerpunkte
+  content/         SÄMTLICHE Inhalte als JSON/Markdown (siehe content/README.md)
+  content.config.ts  Schemas der Inhaltssammlungen
+  lib/inhalte.ts   Lesezugriff auf die Inhalte für Seiten und Komponenten
   lib/logo.ts      stellt die Logo-SVGs auf currentColor um (theme-fähig)
   styles/          tokens.css (Designsystem, zugleich Variante A)
                    base.css (Primitive)
@@ -104,8 +105,14 @@ hellste Bildpunkt hinter der Textspalte ist ein Fenster mit `#FCFEFF`.
 
 ## Inhalte ändern
 
-Texte, Vita und Leistungen stehen in `src/data/`. Für Textkorrekturen muss niemand
-Astro-Dateien anfassen.
+Sämtliche Texte und Stammdaten stehen als JSON und Markdown in `src/content/`
+(Astro Content Collections, Schemas in `src/content.config.ts`). Für
+Textkorrekturen muss niemand Astro-Dateien anfassen. Welche Datei was enthält
+und welche Regeln dabei gelten: `src/content/README.md`.
+
+Die Praxis pflegt diese Dateien selbst über die Redaktion auf
+`edit.hnojaeger.de` – ein eigener Worker, der Änderungen per Prompt als
+Commit auf `main` schreibt. Einrichtung und Betrieb: `worker/README.md`.
 
 Neues Icon: die SVG-Datei aus `node_modules/@tabler/icons/icons/outline/` nach
 `src/icons/` kopieren, dann `<Icon name="dateiname" />`.
@@ -222,10 +229,11 @@ nicht ankommt: Server neu starten, nicht die Datei suchen.
 /varianten/…                        Designvarianten, nur lokal (nicht im Repo)
 ```
 
-Die vier Fachseiten entstehen aus `src/data/leistungen.ts` über die dynamische
-Route `src/pages/leistungen/[slug].astro`. Eine neue Seite braucht damit nur
-einen Eintrag in den Daten — Layout, Markup und strukturierte Daten kommen
-automatisch mit.
+Die vier Fachseiten entstehen aus `src/content/leistungen/<slug>.json` über die
+dynamische Route `src/pages/leistungen/[slug].astro`. Eine neue Seite braucht
+damit nur eine neue Datei dort und einen Schwerpunkt mit demselben `slug` (Bild,
+Kicker) in `src/content/startseite.json` — Layout, Markup und strukturierte
+Daten kommen automatisch mit.
 
 **Aufbau einer Fachseite:** Split-Hero über die volle Fensterhöhe (Text links,
 Hochformat rechts bündig an Menü, Abschlusslinie und Außenkante) → Inhalt in
@@ -241,14 +249,15 @@ sie im dunklen Modus unsichtbar auf heller Fläche.
 
 > **Die Fachtexte sind Entwürfe und fachlich nicht freigegeben.** Vor dem
 > Go-live muss Frau Dr. Jäger jede Seite gegenlesen; danach ist in
-> `[slug].astro` die Konstante `geprueft` auf das Datum der Freigabe zu setzen.
+> `src/content/leistungen/<slug>.json` das Feld `geprueft` auf das Datum der Freigabe zu setzen.
 > Sie erscheint in der Autorenzeile und im `lastReviewed` der strukturierten
 > Daten — ein falsches Datum wäre dort eine falsche Tatsachenbehauptung.
 
 ## Offen
 
-- Doctolib-Profil-URL → `src/data/site.ts`, dann `doctolib.aktiv = true`
-- URLs der beiden Praxen → `src/data/site.ts`
+- Doctolib-Profil-URL → `src/content/site.json`, dann `doctolib.aktiv = true`
+  (ausgegeben wird der Link derzeit nur in der abgelegten Variante „Editorial")
+- URLs der beiden Praxen → `src/content/site.json`
 - Impressum und Datenschutz — beides Go-live-Blocker
 - Fachliche Freigabe der Leistungstexte
 - `@astrojs/sitemap`

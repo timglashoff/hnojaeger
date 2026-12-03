@@ -1,0 +1,88 @@
+{
+  "reihenfolge": 1,
+  "navTitel": "Allergologie",
+  "title": "Allergiediagnostik beim HNO-Arzt – Ablauf und Wege",
+  "description": "Welche Allergietests es gibt, wie eine Abklärung abläuft und welche Behandlungswege nach der Diagnose zur Verfügung stehen.",
+  "h1": "Allergiediagnostik und Allergietherapie",
+  "lead": "Eine Allergie zu haben und zu wissen, worauf man reagiert, sind zwei verschiedene Dinge. Die Diagnostik beantwortet beides: was die Beschwerden auslöst — und was sich dagegen tun lässt. Letzteres ist die eigentlich wichtige Frage, denn bei kaum einer anderen Erkrankung stehen so viele Wege offen.",
+  "teaser": "Nicht nur, worauf jemand reagiert — sondern was sich dagegen tun lässt.",
+  "geprueft": "2026-09-17",
+  "erkennen": {
+    "titel": "Woran es sich zeigt",
+    "punkte": [
+      "Niesreiz, Fließschnupfen, verstopfte Nase über Wochen",
+      "Juckende, tränende, gerötete Augen",
+      "Jucken am Gaumen oder im Gehörgang",
+      "Beschwerden, die jedes Jahr zur selben Zeit wiederkehren",
+      "Husten oder Atemnot zusätzlich zu den Nasenbeschwerden",
+      "Dauerbeschwerden ohne erkennbaren Infekt — Hinweis auf ganzjährige Auslöser"
+    ]
+  },
+  "vorgehen": {
+    "titel": "Wie die Abklärung abläuft",
+    "absaetze": [
+      "Die Anamnese trägt am meisten zur Diagnose bei: Wann treten die Beschwerden auf, wo, wie lange, was bessert sie? Der Jahresverlauf grenzt die in Frage kommenden Auslöser oft schon deutlich ein, bevor ein einziger Test gelaufen ist.",
+      "Der Pricktest folgt als erster Schritt. Dabei werden Allergenlösungen auf die Haut des Unterarms aufgetragen und die Haut minimal angeritzt. Nach etwa zwanzig Minuten zeigt sich, worauf der Körper reagiert. Der Test ist kaum schmerzhaft und in einer Sitzung erledigt.",
+      "Eine Blutuntersuchung auf spezifische IgE-Antikörper ergänzt das Bild, wenn der Hauttest nicht möglich oder das Ergebnis unklar ist — etwa bei Hauterkrankungen oder bei Medikamenten, die den Hauttest verfälschen.",
+      "Entscheidend ist der letzte Schritt: der Abgleich von Testergebnis und Beschwerden. Ein positiver Test allein bedeutet noch keine Allergie. Erst wenn Sensibilisierung und tatsächliche Symptome zusammenpassen, ist die Diagnose gestellt — und erst dann lässt sich sinnvoll behandeln."
+    ]
+  },
+  "ursachen": {
+    "titel": "Was dahinterstecken kann",
+    "absaetze": [
+      "Bei einer Allergie stuft das Immunsystem einen harmlosen Stoff als Bedrohung ein und reagiert darauf mit einer Entzündung. Die häufigsten Auslöser im HNO-Bereich sind Baum- und Gräserpollen, Hausstaubmilben, Tierhaare und Schimmelpilze.",
+      "Unbehandelt bleibt es selten dabei. Aus einer Nasenschleimhautentzündung kann über Jahre ein allergisches Asthma werden — der sogenannte Etagenwechsel. Auch Nasennebenhöhlenentzündungen, Polypen und chronische Mittelohrprobleme treten bei unbehandelter Allergie häufiger auf. Das ist der Grund, warum eine Allergie mehr verdient als ein Rezept gegen die akuten Beschwerden."
+    ]
+  },
+  "abklaeren": {
+    "titel": "Wann eine Abklärung sinnvoll ist",
+    "text": "Eine allergologische Abklärung ist angezeigt, wenn:",
+    "punkte": [
+      "Beschwerden länger als zwei Wochen anhalten oder jedes Jahr wiederkehren",
+      "Rezeptfreie Mittel nicht mehr ausreichen",
+      "Husten, Engegefühl in der Brust oder Atemnot dazukommen",
+      "Der Schlaf oder die Leistungsfähigkeit im Alltag leidet",
+      "Kinder betroffen sind — hier lohnt sich die frühe Abklärung besonders"
+    ]
+  },
+  "faq": [
+    {
+      "frage": "Tut ein Allergietest weh?",
+      "antwort": "Der Pricktest ist kaum spürbar: Die Haut wird nur oberflächlich angeritzt, nicht gestochen. Kinder machen ihn in der Regel ohne Probleme mit. Unangenehm ist höchstens der Juckreiz an den Teststellen, der nach kurzer Zeit wieder nachlässt."
+    },
+    {
+      "frage": "Was ist eine Hyposensibilisierung?",
+      "antwort": "Bei der spezifischen Immuntherapie wird das auslösende Allergen über etwa drei Jahre in langsam steigender Dosis gegeben — als Spritze oder als Tablette beziehungsweise Tropfen unter die Zunge. Das Immunsystem gewöhnt sich daran. Es ist derzeit der einzige Weg, die Ursache zu behandeln statt nur die Symptome, und er kann dem Etagenwechsel zum Asthma vorbeugen."
+    },
+    {
+      "frage": "Kann eine Allergie im Erwachsenenalter neu entstehen?",
+      "antwort": "Ja. Allergien können in jedem Lebensalter erstmals auftreten, auch jenseits der vierzig. Ebenso können bestehende Allergien sich verändern oder im Lauf der Jahre abschwächen."
+    },
+    {
+      "frage": "Muss ich vor dem Test Medikamente absetzen?",
+      "antwort": "Antihistaminika unterdrücken die Hautreaktion und müssen einige Tage vorher pausiert werden, sonst ist der Test nicht aussagekräftig. Welche Medikamente das betrifft und wie lange vorher, wird bei der Terminvereinbarung besprochen. Kortisonsprays für die Nase können in der Regel weiter angewendet werden."
+    }
+  ],
+  "fakten": [
+    {
+      "label": "Erster Schritt",
+      "wert": "Anamnese mit Blick auf den Jahresverlauf"
+    },
+    {
+      "label": "Hauttest",
+      "wert": "Pricktest, Ergebnis nach etwa 20 Minuten"
+    },
+    {
+      "label": "Ergänzend",
+      "wert": "Bluttest auf spezifische IgE-Antikörper"
+    },
+    {
+      "label": "Wichtig",
+      "wert": "Antihistaminika vorher pausieren"
+    },
+    {
+      "label": "Qualifikation",
+      "wert": "Zusatzbezeichnung Allergologie seit 2014"
+    }
+  ]
+}

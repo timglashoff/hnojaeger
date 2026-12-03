@@ -1,13 +1,14 @@
 ---
 import { Picture } from 'astro:assets';
 import portrait from '../assets/images/portrait-hoch.png';
-import { site } from '../data/site';
+import { stammdaten } from '../lib/inhalte';
 
 interface Props {
   /** Datum der letzten fachlichen Prüfung, ISO-Format. */
   geprueft: string;
 }
 const { geprueft } = Astro.props;
+const { site } = await stammdaten();
 
 const datum = new Intl.DateTimeFormat('de-DE', {
   day: '2-digit',

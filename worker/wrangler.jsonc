@@ -1,0 +1,64 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+
+  // Eigener Worker fuer die Redaktion auf edit.hnojaeger.de - getrennt von
+  // der Website (Worker "hnojaeger", wrangler.jsonc im Projektordner).
+  // Warum getrennt: Die Website bleibt ein reines Static-Asset-Deployment
+  // ohne Script, und auf hnojaeger.de liegt keine einzige Admin-Datei. Ein
+  // gemeinsamer Worker muesste jede Seitenanfrage durch das Script schicken,
+  // nur um die beiden Hostnamen zu unterscheiden.
+  //
+  // Deploy (selten noetig, nur bei Aenderungen am Admin selbst):
+  //   npm run worker:deploy
+  // Inhaltsaenderungen aus der Redaktion landen als Commit auf main und
+  // loesen den Build der Website aus - dieser Worker bleibt davon unberuehrt.
+  "name": "hnojaeger-edit",
+  "main": "index.ts",
+  "compatibility_date": "2026-09-17",
+
+  // Dasselbe Konto wie die Website - aus demselben Grund fest eingetragen.
+  "account_id": "3a73d9fc0be017b56baa90d27b702b00",
+
+  // Voraussetzung: Zone hnojaeger.de ist aktiv im selben Konto. Den Zugang
+  // schuetzt Cloudflare Access fuer den ganzen Hostnamen.
+  "routes": [
+    { "pattern": "edit.hnojaeger.de", "custom_domain": true }
+  ],
+
+  // Kein workers.dev-Zugang: Dort griffe die Access-Anwendung fuer
+  // edit.hnojaeger.de nicht, und der Worker waere nur durch seine eigene
+  // JWT-Pruefung geschuetzt. Ein Eingang genuegt.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // Die Oberflaeche (index.html, admin.js, ...) liegt in ./public und wird
+  // direkt ausgeliefert; nur /api/* laeuft durch das Script.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Nicht geheime Einstellungen. Geheimnisse (ANTHROPIC_API_KEY,
+  // GITHUB_TOKEN) gehoeren NIE hierher, sondern per
+  //   npx wrangler secret put <NAME> -c worker/wrangler.jsonc
+  // ins Cloudflare-Konto bzw. lokal in worker/.dev.vars.
+  // ACCESS_*: Team-Domain von Zero Trust und Audience-Tag der
+  // Access-Anwendung "Redaktion edit.hnojaeger.de" (Zero Trust → Access
+  // controls → Applications → Additional settings). Beides ist nicht geheim.
+  // Hier pflegen, nicht im Dashboard - vars aus dieser Datei ueberschreiben
+  // Dashboard-Werte bei jedem Deploy. Sind beide leer, lehnt der Worker jede
+  // Admin-Anfrage mit 403 ab.
+  "vars": {
+    "GITHUB_REPO": "timglashoff/hnojaeger",
+    "GITHUB_BRANCH": "main",
+    "ACCESS_TEAM_DOMAIN": "hnojaeger.cloudflareaccess.com",
+    "ACCESS_AUD": "b4f455a6ad8432031dcfa893725c289ec38e4c1e8c0cdcf01e5dc42123b7d89e"
+  },
+
+  // Logs im Dashboard, damit Fehler beim Veroeffentlichen nachvollziehbar
+  // sind. Betrifft nur die Redaktion, nicht die Besucher der Website.
+  "observability": {
+    "enabled": true
+  }
+}

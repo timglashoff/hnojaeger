@@ -1,183 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, kontakt, kammer, impressum } from '../data/site';
+import Rechtstext from '../components/Rechtstext.astro';
+import { seite, stammdaten } from '../lib/inhalte';
 
 /**
- * Pflichtangaben nach § 5 DDG und, weil der Arztberuf ein reglementierter Beruf
- * ist, nach § 5 Abs. 1 Nr. 5 DDG. Grundlage: 05_Recht-und-Datenschutz.md,
- * Abschnitt 5.
- *
- * Die Anschrift steht ausschließlich auf dieser Seite. Sie ist die
- * Privatanschrift und keine Praxisadresse — im Footer, in den strukturierten
- * Daten und in Open Graph taucht sie deshalb nicht auf.
- *
- * ENTWURF – vor dem Go-live anwaltlich prüfen lassen.
- *
- * Stand 03.12.2026: Frau Dr. Jäger ist angestellt. Berufshaftpflicht
- * (§ 2 DL-InfoV) läuft über die Arbeitgeber, eine USt-IdNr. gibt es nicht —
- * beides fehlt deshalb hier und kommt mit Eröffnung der eigenen Praxis dazu.
- * Die Kassenärztliche Vereinigung steht nicht hier: keine eigene Zulassung,
- * und die Privatpraxis braucht sie auch später nicht.
- *
- * Zur fehlenden Telefonnummer: § 5 Abs. 1 Nr. 2 DDG verlangt neben der
- * E-Mail-Adresse Angaben, die eine schnelle und unmittelbare Kommunikation
- * ermöglichen. Der EuGH lässt dafür auch einen anderen zügigen Kanal
- * genügen, verlangt aber einen zweiten Weg. Mit der E-Mail-Adresse allein
- * ist diese Stelle angreifbar — das gehört in die anwaltliche Prüfung.
+ * Impressum. Der Text steht in src/content/seiten/impressum.md; die
+ * rechtlichen Hintergründe (Privatanschrift nur hier, fehlende Telefonnummer,
+ * Berufshaftpflicht, USt-IdNr.) in src/content/README.md.
  */
-const anschrift = kontakt.anschrift;
+const eintrag = await seite('impressum');
+const { site } = await stammdaten();
 ---
 
 <BaseLayout
   variant="dunkel"
   modeToggle
   noindex
-  title={`Impressum – ${site.nameShort}`}
-  description="Anbieterkennzeichnung und berufsrechtliche Angaben."
+  title={`${eintrag.data.title} – ${site.nameShort}`}
+  description={eintrag.data.description}
 >
-  <section class="section">
-    <div class="container">
-      <nav class="krumen small" aria-label="Brotkrumen"><a href="/">Start</a></nav>
-
-      <h1 class="display titel">Impressum</h1>
-
-      <div class="text prose">
-        <h2 class="h3">Anbieterin</h2>
-        <p>
-          {site.name}<br />
-          {site.role}<br />
-          {anschrift.strasse}<br />
-          {anschrift.plz} {anschrift.ort}
-        </p>
-        <p class="hinweis">
-          Diese Anschrift erfüllt die Pflicht zur ladungsfähigen Anschrift. Sie ist
-          keine Praxisadresse — eine Sprechstunde findet dort nicht statt. Wo
-          {' '}{site.nameShort} tätig ist, steht auf der
-          {' '}<a href="/#sprechstunden" class="link">Startseite</a>.
-        </p>
-
-        <h2 class="h3">Kontakt</h2>
-        {/* Die Telefonnummer steht hier auf Wunsch nicht mehr. Zur
-            Rechtslage siehe die Anmerkung im Kopf dieser Datei. */}
-        <p>
-          E-Mail: <a href={`mailto:${kontakt.email}`} class="link">{kontakt.email}</a>
-        </p>
-        <p class="hinweis">
-          Bitte senden Sie per E-Mail keine Angaben zu Ihrer Gesundheit. E-Mail ist
-          dafür kein geeigneter Weg, und eine medizinische Beratung ist über diese
-          Website ohnehin nicht möglich — siehe
-          {' '}<a href="/gesundheitsinformationen/" class="link">Gesundheitsinformationen</a>.
-        </p>
-
-        <h2 class="h3">Verantwortlich für den Inhalt</h2>
-        <p>
-          {site.name}, Anschrift wie oben.<br />
-          <span class="klein">Nach § 18 Abs. 2 Medienstaatsvertrag.</span>
-        </p>
-
-        <h2 class="h3">Berufsbezeichnung</h2>
-        <p>
-          {impressum.berufsbezeichnung}<br />
-          Verliehen in der {impressum.verliehenIn}
-        </p>
-
-        <h2 class="h3">Zuständige Kammer</h2>
-        <p>
-          {kammer.name}<br />
-          {kammer.strasse}<br />
-          {kammer.plz} {kammer.ort}<br />
-          <a href={kammer.url} class="link" rel="noopener">{kammer.url.replace('https://', '')}</a>
-        </p>
-
-        <h2 class="h3">Approbationsbehörde</h2>
-        <p>
-          {impressum.approbationsbehoerde.name}<br />
-          {impressum.approbationsbehoerde.postanschrift}<br />
-          {impressum.approbationsbehoerde.plzOrt}
-        </p>
-
-        <h2 class="h3">Berufsrechtliche Regelungen</h2>
-        <p>
-          Es gelten die folgenden Regelungen, jeweils in der geltenden Fassung:
-        </p>
-        <ul>
-          <li>Heilberufsgesetz Nordrhein-Westfalen (HeilBerG NRW)</li>
-          <li>Berufsordnung für die nordrheinischen Ärztinnen und Ärzte</li>
-          <li>Gebührenordnung für Ärzte (GOÄ)</li>
-        </ul>
-        <p>
-          Die Berufsordnung ist bei der {kammer.name} einsehbar:
-          {' '}<a href={kammer.url} class="link" rel="noopener">{kammer.url.replace('https://', '')}</a>.
-          Gesetzestexte des Landes stehen unter
-          {' '}<a href="https://recht.nrw.de" class="link" rel="noopener">recht.nrw.de</a>,
-          die GOÄ beim Bundesministerium für Gesundheit.
-        </p>
-
-        <h2 class="h3">Verbraucherstreitbeilegung</h2>
-        <p>
-          {site.nameShort} ist weder bereit noch verpflichtet, an
-          Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
-          teilzunehmen (§ 36 Verbraucherstreitbeilegungsgesetz).
-        </p>
-        <p>
-          Bei Zweifeln an einer ärztlichen Behandlung steht unabhängig davon die
-          Gutachterkommission für ärztliche Behandlungsfehler bei der
-          {' '}{kammer.name} offen.
-        </p>
-
-        <h2 class="h3">Haftung für Inhalte und Verweise</h2>
-        <p>
-          Die Inhalte dieser Website werden mit Sorgfalt erstellt. Für ihre
-          Richtigkeit, Vollständigkeit und Aktualität kann keine Gewähr übernommen
-          werden. Die Texte sind allgemeine Information und ersetzen keine
-          ärztliche Untersuchung.
-        </p>
-        <p>
-          Diese Website verweist an einzelnen Stellen auf Websites Dritter, etwa
-          auf die Praxen, in denen {site.nameShort} tätig ist. Auf deren Inhalte
-          besteht kein Einfluss; verantwortlich sind allein die jeweiligen
-          Anbieter. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße
-          erkennbar.
-        </p>
-
-        <h2 class="h3">Urheberrecht und Bilder</h2>
-        <p>
-          Texte, Bilder und Gestaltung dieser Website sind urheberrechtlich
-          geschützt. Eine Verwendung außerhalb der gesetzlich erlaubten Fälle
-          bedarf der vorherigen Zustimmung.
-        </p>
-        <p>
-          Die Bilder dieser Seite wurden mit Unterstützung künstlicher Intelligenz
-          erstellt. Grundlage der Portraits sind eigene Aufnahmen von
-          {' '}{site.name}.
-        </p>
-
-        <h2 class="h3">Design &amp; Website</h2>
-        <p>
-          Tim&amp;Co Designbüro<br />
-          Wenningstedt auf Sylt<br />
-          <a href="https://timandco.de" class="link" rel="noopener">timandco.de</a>
-        </p>
-      </div>
-    </div>
-  </section>
+  <Rechtstext eintrag={eintrag} />
 </BaseLayout>
-
-<style>
-  .krumen { color: var(--text-muted); }
-  .krumen a { text-decoration: none; }
-  .krumen a:hover { color: var(--text-primary); }
-
-  .titel { margin-top: var(--s-6); max-width: 20ch; }
-  .text { margin-top: var(--s-16); }
-  .text :global(h2) { margin-top: var(--s-12); margin-bottom: var(--s-4); }
-  .text :global(h2:first-child) { margin-top: 0; }
-  .text :global(p), .text :global(li) { color: var(--text-secondary); }
-  /* base.css raeumt Listenpunkte global ab – hier tragen sie Bedeutung. */
-  .text :global(ul) { margin-top: var(--s-2); padding-left: var(--s-6); list-style: disc; }
-  .text :global(li) { margin-top: var(--s-1); }
-
-  /* Ein Nachsatz, der eine Angabe einordnet — leiser als der Absatz davor. */
-  .hinweis { font-size: var(--fs-small); }
-  .klein { font-size: var(--fs-small); color: var(--text-muted); }
-</style>

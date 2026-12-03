@@ -1,0 +1,92 @@
+---
+/**
+ * Seitenrahmen der Rechtstexte (Impressum, Datenschutz, Gesundheitsinformationen).
+ * Der Text selbst steht als Markdown in src/content/seiten/ und ist dort
+ * vollständig redigierbar — auch Namen, Anschriften und E-Mail-Adressen
+ * stehen dort wörtlich, nicht eingesetzt.
+ *
+ * Überschriften und Links im Markdown tragen keine Klassen. Ihre Gestaltung
+ * (Größe wie `.h3`, Unterstreichung wie `.link`) kommt deshalb von hier über
+ * `:global(...)` — so sieht auch ein neu eingefügter Abschnitt richtig aus.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  eintrag: CollectionEntry<'seiten'>;
+}
+const { eintrag } = Astro.props;
+const { Content } = await render(eintrag);
+---
+
+<section class="section">
+  <div class="container">
+    <nav class="krumen small" aria-label="Brotkrumen"><a href="/">Start</a></nav>
+
+    <h1 class="display titel">{eintrag.data.title}</h1>
+
+    {eintrag.data.vorspann && <p class="lead vorspann">{eintrag.data.vorspann}</p>}
+
+    <div class="text prose">
+      <Content />
+    </div>
+  </div>
+</section>
+
+<style>
+  .krumen { color: var(--text-muted); }
+  .krumen a { text-decoration: none; }
+  .krumen a:hover { color: var(--text-primary); }
+
+  .titel { margin-top: var(--s-6); max-width: 20ch; }
+  .vorspann { margin-top: var(--s-8); max-width: 42rem; color: var(--text-secondary); }
+  .text { margin-top: var(--s-16); }
+
+  /* Abschnittsüberschriften: H2 in der Gliederung, gesetzt wie `.h3`. */
+  .text :global(h2) {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-normal);
+    line-height: var(--lh-snug);
+    text-wrap: balance;
+    margin-top: var(--s-12);
+    margin-bottom: var(--s-4);
+  }
+  .text :global(h2:first-child) { margin-top: 0; }
+  .text :global(p), .text :global(li) { color: var(--text-secondary); }
+  /* base.css raeumt Listenpunkte global ab – hier tragen sie Bedeutung. */
+  .text :global(ul) { margin-top: var(--s-2); padding-left: var(--s-6); list-style: disc; }
+  .text :global(li) { margin-top: var(--s-1); }
+
+  /* Wie `.link` aus base.css. */
+  .text :global(a) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--c-sage);
+    transition: text-decoration-color var(--dur) var(--ease);
+  }
+  .text :global(a:hover) { text-decoration-color: var(--text-primary); }
+
+  .text :global(code) {
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-field);
+    background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  }
+
+  /* Ein Nachsatz, der eine Angabe einordnet — leiser als der Absatz davor. */
+  .text :global(.hinweis) { font-size: var(--fs-small); }
+  .text :global(.klein) { font-size: var(--fs-small); color: var(--text-muted); }
+
+  /*
+   * Hervorgehobener Absatz (Datenschutz: keine Gesundheitsdaten per E-Mail).
+   * Er steht dort, wo jemand über eine E-Mail nachdenkt — nicht am Ende, wo
+   * ihn niemand mehr liest.
+   */
+  .text :global(.kasten) {
+    margin-top: var(--s-6);
+    padding: var(--s-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+</style>

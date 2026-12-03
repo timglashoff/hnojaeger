@@ -1,0 +1,11 @@
+# Sicherheits-Header fuer die Redaktionsoberflaeche auf edit.hnojaeger.de.
+# Die Seite laedt nur eigene Dateien; Bilder aus dem Upload kommen als
+# blob:/data:-Vorschau aus dem Browser. Nichts davon soll in Suchmaschinen,
+# in fremden Frames oder als Referrer bei anderen Seiten landen.
+/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'

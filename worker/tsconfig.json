@@ -1,0 +1,22 @@
+{
+  // Eigene TS-Konfiguration fuer das Worker-Script: Workers-Laufzeit statt
+  // DOM/Astro-Typen. Pruefen mit "npx tsc -p worker".
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024"],
+    "types": [],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts"],
+  // Die Tests laufen unter Node ("node --test") und brauchen Node-Typen.
+  "exclude": ["test"]
+}

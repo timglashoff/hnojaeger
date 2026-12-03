@@ -1,0 +1,260 @@
+{
+  "title": "Dr. med. Anne Jäger – Fachärztin für HNO-Heilkunde",
+  "description": "Dr. med. Anne Jäger ist Fachärztin für Hals-Nasen-Ohrenheilkunde mit den Schwerpunkten klassische HNO-Heilkunde, Allergologie, Kinder-HNO, Präventivmedizin, schlafmedizinische Diagnostik und ästhetische Medizin. Derzeit tätig in Köln-Rodenkirchen und Hennef.",
+  "hero": {
+    "lead": "Klassische HNO, Allergologie, Kinder-HNO, Präventivmedizin, schlafmedizinische Diagnostik und ästhetische Medizin."
+  },
+  "statement": {
+    "label": "Dr. med. Anne Jäger",
+    "zitat": "Mein Blick geht über die Behandlung akuter Beschwerden hinaus: Gesundheit erhalten, Risiken früh erkennen, Erkrankungen vorbeugen. Vor allem aber möchte ich eines — Ihnen zuhören, Ihre Anliegen verstehen und mir Zeit für Sie nehmen."
+  },
+  "schwerpunkte": {
+    "label": "Schwerpunkte",
+    "titel": "Was mir besonders am Herzen liegt",
+    "eintraege": [
+      {
+        "slug": "allergologie",
+        "titel": "Allergologie",
+        "kurz": "Diagnostik und Therapie",
+        "kurztext": "Welche Allergie dahintersteckt und was sich dagegen tun lässt – von der Karenz über die Medikation bis zur Hyposensibilisierung.",
+        "text": "Die Zusatzbezeichnung Allergologie führe ich seit 2014. Eine gute Allergiediagnostik beantwortet nicht nur die Frage, worauf jemand reagiert, sondern auch, was sich dagegen tun lässt – von der Karenz über die Medikation bis zur Hyposensibilisierung.",
+        "icon": "flower",
+        "bild": "../assets/images/schwerpunkte/allergologie.png",
+        "bildQuer": "../assets/images/schwerpunkte/quer/allergologie.png",
+        "bildAlt": "Frau mit einem Taschentuch vor einem blühenden Zweig"
+      },
+      {
+        "slug": "kinder-hno",
+        "titel": "Kinder-HNO",
+        "kurz": "Hören, Infekte, Paukenröhrchen",
+        "kurztext": "Kinder sagen nicht, dass sie schlecht hören – sie fallen auf, weil sie nicht zuhören. Abklärung mit der Ruhe, die Kinder brauchen.",
+        "text": "Kinder sagen nicht, dass sie schlecht hören – sie fallen auf, weil sie nicht zuhören. Bei wiederkehrenden Infekten, Paukenergüssen und Hörauffälligkeiten nehme ich mir die Zeit, die eine Untersuchung mit Kindern braucht.",
+        "icon": "mood-kid",
+        "bild": "../assets/images/schwerpunkte/kinder-hno.png",
+        "bildQuer": "../assets/images/schwerpunkte/quer/kinder-hno.png",
+        "bildAlt": "Junge, der beide Hände hinter die Ohren hält, um besser zu hören"
+      },
+      {
+        "slug": "schlafmedizin",
+        "titel": "Schlafmedizin",
+        "kurz": "Schnarchen und Schlafapnoe",
+        "kurztext": "Schnarchen ist selten nur ein Geräusch. Dahinter können Atemaussetzer stehen – abgeklärt von der Nasenatmung bis zur nächtlichen Messung.",
+        "text": "Schnarchen ist selten nur ein Geräusch. Dahinter können Atemaussetzer stehen, die den Schlaf zerstückeln und den Kreislauf belasten. Ich arbeite täglich in einer schlafmedizinischen Schwerpunktpraxis und gehe der Ursache nach – von der Nasenatmung bis zur nächtlichen Messung.",
+        "icon": "zzz",
+        "bild": "../assets/images/schwerpunkte/schlafmedizin.png",
+        "bildQuer": "../assets/images/schwerpunkte/quer/schlafmedizin.png",
+        "bildAlt": "Schlafender Mann in einem hellen Schlafzimmer"
+      },
+      {
+        "slug": "aesthetische-medizin",
+        "titel": "Ästhetische Medizin",
+        "kurz": "Faltenbehandlung mit Botulinumtoxin",
+        "kurztext": "Faltenbehandlung mit Botulinumtoxin aus fachärztlicher Hand – zurückhaltend dosiert, mit Kenntnis der Gesichtsanatomie.",
+        "text": "Die Gesichtsanatomie kenne ich aus der HNO-Ausbildung, nicht aus einer Wochenendschulung. Das ist der Unterschied, auf den es bei einer Faltenbehandlung mit Botulinumtoxin ankommt – zurückhaltend dosiert und auf den einzelnen Muskel gerechnet.",
+        "icon": "sparkles",
+        "bild": "../assets/images/schwerpunkte/aesthetische-medizin.png",
+        "bildQuer": "../assets/images/schwerpunkte/quer/aesthetische-medizin.png",
+        "bildAlt": "Ärztin behandelt die Stirnpartie einer Patientin"
+      }
+    ]
+  },
+  "leistungsspektrum": {
+    "label": "Kompetenzen",
+    "titel": "Ihre Gesundheit im Fokus",
+    "gruppen": [
+      {
+        "titel": "Nase und Nebenhöhlen",
+        "icon": "nose",
+        "punkte": [
+          "Behinderte Nasenatmung",
+          "Nasenscheidewandverkrümmung",
+          "Vergrößerte Nasenmuscheln",
+          "Akute und chronische Nebenhöhlenentzündung (Sinusitis)",
+          "Nasenpolypen",
+          "Nasenbluten",
+          "Vermindertes Riechvermögen (Hyposmie)"
+        ]
+      },
+      {
+        "titel": "Allergologie",
+        "icon": "flower",
+        "punkte": [
+          "Anamnese",
+          "Hauttest (Pricktest)",
+          "Blutuntersuchung (RAST-Test)",
+          "Hyposensibilisierung\u00A0/\u00A0Immuntherapie"
+        ]
+      },
+      {
+        "titel": "Ohren und Hören",
+        "icon": "ear",
+        "punkte": [
+          "Hörminderung",
+          "Hörsturz",
+          "Hörtest\u00A0/\u00A0Audiometrie",
+          "Hörgeräteverordnung",
+          "Ohrgeräusche\u00A0/\u00A0Tinnitus",
+          "Ohrreinigung"
+        ]
+      },
+      {
+        "titel": "Hals, Stimme, Schlucken",
+        "icon": "wave-sine",
+        "punkte": [
+          "Halsschmerzen",
+          "Globus- und Fremdkörpergefühl",
+          "Stimm- und Sprachstörungen",
+          "Kehlkopfuntersuchung",
+          "Speicheldrüsen",
+          "Abklärung CMD und Bruxismus",
+          "Ultraschall\u00A0/\u00A0Sonografie"
+        ]
+      },
+      {
+        "titel": "Schlaf und Atmung",
+        "icon": "zzz",
+        "punkte": [
+          "Schlafapnoe-Syndrom",
+          "Schnarchtherapie",
+          "Schlafmedizinische Diagnostik"
+        ]
+      },
+      {
+        "titel": "Kinder-HNO",
+        "icon": "mood-kid",
+        "punkte": [
+          "Hörprüfung bei Kindern",
+          "Wiederkehrende Infekte",
+          "Vergrößerte Rachenmandeln (Adenoide)",
+          "Vergrößerte Gaumenmandeln (Tonsillenhyperplasie)",
+          "Paukenröhrchen",
+          "Atemwegsbeschwerden"
+        ]
+      },
+      {
+        "titel": "Schwindel",
+        "icon": "spiral",
+        "punkte": [
+          "Diagnostik und Therapie",
+          "Lagerungsschwindel",
+          "Neuropathia vestibularis",
+          "Morbus Menière"
+        ]
+      },
+      {
+        "titel": "Individuelle Gesundheitsleistungen",
+        "icon": "clipboard-check",
+        "punkte": [
+          "HNO-Tauchtauglichkeitsuntersuchung",
+          "Eignungs- und Vorsorgeuntersuchungen bei Stimm- und Sprechberufen",
+          "Reise- und Flugtauglichkeit",
+          "Medizinisches Ohrlochstechen"
+        ]
+      },
+      {
+        "titel": "Botulinumtoxin",
+        "icon": "sparkles",
+        "punkte": [
+          "Ästhetische Faltenbehandlung",
+          "Behandlung bei chronischer Migräne"
+        ]
+      }
+    ]
+  },
+  "vita": {
+    "label": "Werdegang",
+    "titel": "Vita",
+    "gruppen": [
+      {
+        "titel": "Herkunft und Ausbildung",
+        "stationen": [
+          {
+            "jahr": "2000–2007",
+            "text": "Studium der Humanmedizin",
+            "ort": "Goethe-Universität Frankfurt am Main · Universitätsklinik Wien (AKH) · King Edward Hospital, Durban"
+          },
+          {
+            "jahr": "2011",
+            "text": "Promotion in der Abteilung für Virologie",
+            "ort": "Goethe-Universität Frankfurt am Main"
+          }
+        ]
+      },
+      {
+        "titel": "Facharztausbildung und Universitätsmedizin",
+        "stationen": [
+          {
+            "jahr": "2007–2014",
+            "text": "Facharztausbildung Hals-Nasen-Ohrenheilkunde",
+            "ort": "Goethe-Universität Frankfurt am Main"
+          },
+          {
+            "jahr": "2012",
+            "text": "Facharztprüfung Hals-Nasen-Ohrenheilkunde, Kopf-Hals-Chirurgie"
+          },
+          {
+            "jahr": "2013",
+            "text": "Zusatzbezeichnung Psychosomatische Grundversorgung"
+          },
+          {
+            "jahr": "2014",
+            "text": "Zusatzbezeichnung Allergologie"
+          },
+          {
+            "jahr": "2012–2016",
+            "text": "Fachärztin für Hals-Nasen-Ohrenheilkunde",
+            "ort": "Goethe-Universität Frankfurt am Main"
+          }
+        ]
+      },
+      {
+        "titel": "Niederlassung und Spezialisierung",
+        "stationen": [
+          {
+            "jahr": "2018–2025",
+            "text": "Angestellte Fachärztin in einer HNO-Praxis",
+            "ort": "Bonn"
+          },
+          {
+            "jahr": "2025",
+            "text": "Botulinumtoxin Grundkurs",
+            "ort": "Akademie für Kosmetische Medizin, Düsseldorf"
+          },
+          {
+            "jahr": "2025",
+            "text": "Schlafmedizinischer BUB-Kurs",
+            "ort": "Institut für Schlafmedizin, München"
+          },
+          {
+            "jahr": "2026",
+            "text": "Botulinumtoxin Masterclass",
+            "ort": "Akademie für Kosmetische Medizin, Düsseldorf"
+          },
+          {
+            "jahr": "2026",
+            "text": "Zusatzbezeichnung Präventivmedizin",
+            "ort": "Deutsche Akademie für Präventivmedizin e.\u00A0V."
+          },
+          {
+            "jahr": "seit 2026",
+            "text": "Angestellte Fachärztin in Köln-Rodenkirchen und Hennef"
+          }
+        ]
+      }
+    ],
+    "qualifikationen": [
+      "Fachärztin für Hals-Nasen-Ohrenheilkunde",
+      "Zusatzbezeichnung Allergologie",
+      "Zusatzbezeichnung Psychosomatische Grundversorgung",
+      "Zusatzbezeichnung Präventivmedizin",
+      "Schlafmedizinischer BUB-Kurs",
+      "Botulinumtoxin Grundkurs und Masterclass",
+      "Promotion Dr. med."
+    ]
+  },
+  "sprechstunden": {
+    "label": "Sprechstunden",
+    "titel": "Wo Sie mich momentan erreichen",
+    "hinweis": "Über diese Seite ist keine medizinische Beratung möglich — bitte vereinbaren Sie dafür einen Termin in einer der Praxen, in denen ich tätig bin. In dringenden Fällen wenden Sie sich an den ärztlichen Bereitschaftsdienst unter 116 117, im Notfall an 112."
+  }
+}
