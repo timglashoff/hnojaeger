@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, kontakt, aufsichtsbehoerde, hosting } from '../data/site';
+import { site, kontakt, aufsichtsbehoerde, hosting, emailAnbieter } from '../data/site';
 
 /**
  * Datenschutzerklärung. Grundlage: 05_Recht-und-Datenschutz.md, Abschnitt 6.
@@ -17,7 +17,7 @@ import { site, kontakt, aufsichtsbehoerde, hosting } from '../data/site';
  * ENTWURF – vor dem Go-live anwaltlich prüfen lassen.
  */
 const anschrift = kontakt.anschrift;
-const stand = '17. September 2026';
+const stand = '3. Dezember 2026';
 ---
 
 <BaseLayout
@@ -96,10 +96,19 @@ const stand = '17. September 2026';
 
         <h2 class="h3">Hosting</h2>
         <p>
-          Die Website wird bei {hosting.anbieter}, {hosting.anschrift}, betrieben.
-          Der Anbieter verarbeitet die oben genannten Zugriffsdaten
-          ausschließlich weisungsgebunden zum Zweck der Auslieferung. Grundlage
-          ist ein Vertrag zur Auftragsverarbeitung nach Artikel 28 DSGVO.
+          Die Website wird bei {hosting.anbieter}, {hosting.anschrift}, betrieben
+          und über dessen weltweites Netz von Rechenzentren ausgeliefert. Der
+          Anbieter verarbeitet die oben genannten Zugriffsdaten ausschließlich
+          weisungsgebunden zum Zweck der Auslieferung und der Abwehr von
+          Angriffen. Grundlage ist ein Vertrag zur Auftragsverarbeitung nach
+          Artikel 28 DSGVO.
+        </p>
+        <p>
+          Dabei können Daten in die USA übermittelt werden. Cloudflare ist nach
+          dem EU-US Data Privacy Framework zertifiziert; für diese Übermittlung
+          besteht damit ein Angemessenheitsbeschluss der EU-Kommission
+          (Artikel 45 DSGVO). Ergänzend sind Standardvertragsklauseln
+          vereinbart (Artikel 46 Absatz 2 Buchstabe c DSGVO).
         </p>
         <p class="hinweis">
           Hinweise des Anbieters zum Datenschutz:
@@ -120,6 +129,19 @@ const stand = '17. September 2026';
         <p>
           Die Nachrichten werden gelöscht, sobald das Anliegen erledigt ist und
           keine gesetzliche Aufbewahrungspflicht entgegensteht.
+        </p>
+        <p>
+          Das E-Mail-Postfach wird über {emailAnbieter.dienst} betrieben. Anbieter
+          ist {emailAnbieter.anbieter}, {emailAnbieter.anschrift}. Google
+          speichert und verarbeitet die Nachrichten als Auftragsverarbeiter auf
+          Grundlage eines Vertrags nach Artikel 28 DSGVO. Eine Übermittlung an
+          die Google LLC in den USA ist dabei nicht ausgeschlossen. Google LLC
+          ist nach dem EU-US Data Privacy Framework zertifiziert
+          (Artikel 45 DSGVO); ergänzend gelten Standardvertragsklauseln.
+        </p>
+        <p class="hinweis">
+          Hinweise des Anbieters zum Datenschutz:
+          {' '}<a href={emailAnbieter.url} class="link" rel="noopener">policies.google.com</a>
         </p>
         <p class="kasten">
           <strong>Bitte senden Sie keine Angaben zu Ihrer Gesundheit per E-Mail.</strong>

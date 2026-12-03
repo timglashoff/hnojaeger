@@ -76,22 +76,20 @@ export const kammer = {
  * Anschrift darf ausschließlich hier erscheinen — nicht im Footer, nicht in den
  * strukturierten Daten. Siehe 05_Recht-und-Datenschutz.md, Abschnitt 5.
  *
- * Felder mit `null` sind noch nicht geklärt. Das Impressum weist sie sichtbar
- * als offen aus, statt sie stillschweigend wegzulassen — es sind Pflichtangaben,
- * und eine leere Stelle im Entwurf ist besser als eine fehlende im Livebetrieb.
+ * Berufshaftpflicht und USt-IdNr. entfallen, solange Frau Dr. Jäger angestellt
+ * ist: Sie ist über die Arbeitgeber versichert und rechnet nicht selbst ab.
+ * Beides kommt mit Eröffnung der eigenen Praxis dazu (siehe Kopf von
+ * impressum.astro).
  */
 export const impressum = {
   berufsbezeichnung: 'Ärztin · Fachärztin für Hals-Nasen-Ohrenheilkunde',
   verliehenIn: 'Bundesrepublik Deutschland',
-  /** Zuständige Bezirksregierung — TODO: bei Frau Dr. Jäger erfragen. */
-  approbationsbehoerde: null as string | null,
-  /** Berufshaftpflicht nach DL-InfoV — TODO: Versicherer, Anschrift, Geltungsbereich. */
-  haftpflicht: null as { versicherer: string; anschrift: string; geltung: string } | null,
-  /**
-   * Heilbehandlungen sind nach § 4 Nr. 14 UStG steuerfrei, ästhetische
-   * Leistungen sind es nicht — ob eine USt-IdNr. vorliegt, ist zu klären.
-   */
-  ustId: null as string | null,
+  /** Approbation in Hessen erteilt — Angabe von Frau Dr. Jäger, 03.12.2026. */
+  approbationsbehoerde: {
+    name: 'Hessisches Landesamt für Gesundheit und Pflege (HLfGP)',
+    postanschrift: 'Postfach 12 01 42',
+    plzOrt: '64238 Darmstadt',
+  },
 } as const;
 
 /** Zuständige Datenschutzaufsicht am Wohnsitz der Verantwortlichen. */
@@ -106,11 +104,25 @@ export const aufsichtsbehoerde = {
 
 /**
  * Hosting. Steht in der Datenschutzerklärung, weil beim Abruf zwangsläufig
- * IP-Adressen verarbeitet werden. Der Auftragsverarbeitungsvertrag ist vor dem
- * Go-live abzuschließen (Prüfliste in 05_Recht-und-Datenschutz.md).
+ * IP-Adressen verarbeitet werden. Vertragspartner und Auftragsverarbeiter ist
+ * Cloudflare, Inc. (USA), nicht die deutsche Tochter — deshalb steht in der
+ * Erklärung auch die Drittlandübermittlung. Prüfen, dass der
+ * Auftragsverarbeitungsvertrag (Cloudflare DPA) für das Konto gilt.
  */
 export const hosting = {
-  anbieter: 'Cloudflare Germany GmbH',
-  anschrift: 'Rosental 7, 80331 München',
+  anbieter: 'Cloudflare, Inc.',
+  anschrift: '101 Townsend St., San Francisco, CA 94107, USA',
   url: 'https://www.cloudflare.com/de-de/privacypolicy/',
+} as const;
+
+/**
+ * E-Mail-Anbieter für kontakt@hnojaeger.de (MX zeigt auf Google). Der
+ * Auftragsverarbeitungsvertrag wird in der Google Admin Console akzeptiert
+ * (Konto → Rechtliches und Compliance) — prüfen, dass das geschehen ist.
+ */
+export const emailAnbieter = {
+  dienst: 'Google Workspace',
+  anbieter: 'Google Ireland Limited',
+  anschrift: 'Gordon House, Barrow Street, Dublin 4, Irland',
+  url: 'https://policies.google.com/privacy?hl=de',
 } as const;

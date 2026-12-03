@@ -11,8 +11,13 @@ import { site, kontakt, kammer, impressum } from '../data/site';
  * Privatanschrift und keine Praxisadresse — im Footer, in den strukturierten
  * Daten und in Open Graph taucht sie deshalb nicht auf.
  *
- * ENTWURF – vor dem Go-live anwaltlich prüfen lassen. Die mit „noch offen"
- * ausgewiesenen Angaben sind Pflichtangaben und müssen vorher stehen.
+ * ENTWURF – vor dem Go-live anwaltlich prüfen lassen.
+ *
+ * Stand 03.12.2026: Frau Dr. Jäger ist angestellt. Berufshaftpflicht
+ * (§ 2 DL-InfoV) läuft über die Arbeitgeber, eine USt-IdNr. gibt es nicht —
+ * beides fehlt deshalb hier und kommt mit Eröffnung der eigenen Praxis dazu.
+ * Die Kassenärztliche Vereinigung steht nicht hier: keine eigene Zulassung,
+ * und die Privatpraxis braucht sie auch später nicht.
  *
  * Zur fehlenden Telefonnummer: § 5 Abs. 1 Nr. 2 DDG verlangt neben der
  * E-Mail-Adresse Angaben, die eine schnelle und unmittelbare Kommunikation
@@ -85,10 +90,11 @@ const anschrift = kontakt.anschrift;
         </p>
 
         <h2 class="h3">Approbationsbehörde</h2>
-        {impressum.approbationsbehoerde
-          ? <p>{impressum.approbationsbehoerde}</p>
-          : <p><span class="offen">Angabe noch offen</span> — die zuständige
-              Bezirksregierung wird vor der Veröffentlichung ergänzt.</p>}
+        <p>
+          {impressum.approbationsbehoerde.name}<br />
+          {impressum.approbationsbehoerde.postanschrift}<br />
+          {impressum.approbationsbehoerde.plzOrt}
+        </p>
 
         <h2 class="h3">Berufsrechtliche Regelungen</h2>
         <p>
@@ -106,28 +112,6 @@ const anschrift = kontakt.anschrift;
           {' '}<a href="https://recht.nrw.de" class="link" rel="noopener">recht.nrw.de</a>,
           die GOÄ beim Bundesministerium für Gesundheit.
         </p>
-
-        <h2 class="h3">Berufshaftpflichtversicherung</h2>
-        {impressum.haftpflicht
-          ? <p>
-              {impressum.haftpflicht.versicherer}<br />
-              {impressum.haftpflicht.anschrift}<br />
-              Räumlicher Geltungsbereich: {impressum.haftpflicht.geltung}
-            </p>
-          : <p><span class="offen">Angabe noch offen</span> — Versicherer, Anschrift
-              und räumlicher Geltungsbereich werden nach § 2 DL-InfoV vor der
-              Veröffentlichung ergänzt.</p>}
-
-        <h2 class="h3">Umsatzsteuer</h2>
-        {impressum.ustId
-          ? <p>Umsatzsteuer-Identifikationsnummer: {impressum.ustId}</p>
-          : <p>
-              Ärztliche Heilbehandlungen sind nach § 4 Nr. 14 Buchstabe a
-              Umsatzsteuergesetz von der Umsatzsteuer befreit. Eine
-              Umsatzsteuer-Identifikationsnummer nach § 27 a UStG liegt derzeit
-              nicht vor. <span class="offen">Vor Veröffentlichung bestätigen</span>,
-              da ästhetische Leistungen der Umsatzsteuer unterliegen können.
-            </p>}
 
         <h2 class="h3">Verbraucherstreitbeilegung</h2>
         <p>
@@ -196,16 +180,4 @@ const anschrift = kontakt.anschrift;
   /* Ein Nachsatz, der eine Angabe einordnet — leiser als der Absatz davor. */
   .hinweis { font-size: var(--fs-small); }
   .klein { font-size: var(--fs-small); color: var(--text-muted); }
-
-  /*
-   * Sichtbar offene Pflichtangabe. Das ist Absicht: Fehlt eine solche Angabe
-   * stillschweigend, fällt es beim Korrekturlesen niemandem auf.
-   */
-  .offen {
-    padding: 0.1em 0.4em;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius-field);
-    color: var(--text-primary);
-    white-space: nowrap;
-  }
 </style>

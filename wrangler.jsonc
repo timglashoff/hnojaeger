@@ -21,6 +21,15 @@
     "watch_dir": "src"
   },
 
+  // Die Domain steht hier und nicht im Dashboard, aus demselben Grund wie
+  // der Build. Voraussetzung: Die Zone hnojaeger.de liegt im selben Konto
+  // und ist aktiv (Nameserver bei Strato zeigen auf Cloudflare). Die
+  // Weiterleitung www -> Hauptdomain ist eine Redirect-Regel der Zone.
+  "routes": [
+    { "pattern": "hnojaeger.de", "custom_domain": true },
+    { "pattern": "www.hnojaeger.de", "custom_domain": true }
+  ],
+
   // Reines Static-Asset-Deployment: kein Worker-Script noetig.
   // "auto-trailing-slash" passt zu trailingSlash: 'always' und
   // build.format: 'directory' in astro.config.mjs.
