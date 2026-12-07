@@ -123,12 +123,13 @@
         "titel": "Kinder-HNO",
         "icon": "mood-kid",
         "punkte": [
-          "Hörprüfung bei Kindern",
+          "Atemwegsbeschwerden",
           "Wiederkehrende Infekte",
+          "Hörprüfung bei Kindern",
+          "Neugeborenen-Hörscreening (OAE)",
           "Vergrößerte Rachenmandeln (Adenoide)",
           "Vergrößerte Gaumenmandeln (Tonsillenhyperplasie)",
-          "Paukenröhrchen",
-          "Atemwegsbeschwerden"
+          "Paukenröhrchen"
         ]
       },
       {
