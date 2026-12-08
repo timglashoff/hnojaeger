@@ -243,6 +243,31 @@
             "text": "Angestellte Fachärztin in Köln-Rodenkirchen und Hennef"
           }
         ]
+      },
+      {
+        "titel": "Mitgliedschaften",
+        "stationen": [
+          {
+            "jahr": "",
+            "text": "Mitglied im Berufsverband HNO (BVHNO)"
+          },
+          {
+            "jahr": "",
+            "text": "Deutsche Gesellschaft für Hals-Nasen-Ohrenheilkunde, Kopf- und Halschirurgie e.\u00A0V. (DGHNO)"
+          },
+          {
+            "jahr": "",
+            "text": "Deutsche Gesellschaft für Allergologie und Immunologie e.\u00A0V. (DGAKI)"
+          },
+          {
+            "jahr": "",
+            "text": "Deutsche Akademie für Hals-Nasen-Ohrenheilkunde, Kopf- und Halschirurgie (DAHNO-KHC)"
+          },
+          {
+            "jahr": "",
+            "text": "Deutsche Gesellschaft für ästhetische Botulinumtoxin und Fillertherapie e.\u00A0V. (DGBT)"
+          }
+        ]
       }
     ],
     "qualifikationen": [
